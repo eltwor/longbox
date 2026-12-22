@@ -1,0 +1,79 @@
+{
+  "_comment": "Recorded ComicVine pages for the M14b credit fetcher. Keys are the resource paths the client requests; ids are synthetic so a replay cannot be mistaken for live data. The shapes are copied from the live API on 2026-11-23.",
+  "pages": {
+    "volume/4050-9901010": {
+      "status_code": 1,
+      "error": "OK",
+      "results": {
+        "id": 9901010,
+        "name": "Synthetic Volume",
+        "characters": [
+          {
+            "id": 9900005,
+            "name": "Synthetic Batwoman",
+            "count": 7,
+            "api_detail_url": "https://comicvine.gamespot.com/api/character/4005-9900005/",
+            "site_detail_url": "https://comicvine.gamespot.com/synthetic-batwoman/4005-9900005/"
+          },
+          {
+            "id": 9900007,
+            "name": "Synthetic Nobody",
+            "count": 2,
+            "api_detail_url": "https://comicvine.gamespot.com/api/character/4005-9900007/",
+            "site_detail_url": "https://comicvine.gamespot.com/synthetic-nobody/4005-9900007/"
+          }
+        ]
+      }
+    },
+    "issue/4000-9902001": {
+      "status_code": 1,
+      "error": "OK",
+      "results": {
+        "id": 9902001,
+        "character_credits": [
+          {
+            "id": 9900005,
+            "name": "Synthetic Batwoman",
+            "api_detail_url": "https://comicvine.gamespot.com/api/character/4005-9900005/",
+            "site_detail_url": "https://comicvine.gamespot.com/synthetic-batwoman/4005-9900005/"
+          },
+          {
+            "id": 9900006,
+            "name": "Synthetic Cop Alias",
+            "api_detail_url": "https://comicvine.gamespot.com/api/character/4005-9900006/",
+            "site_detail_url": "https://comicvine.gamespot.com/synthetic-cop-alias/4005-9900006/"
+          }
+        ],
+        "person_credits": [
+          {
+            "id": 9900004,
+            "name": "Synthetic Writer",
+            "role": "writer",
+            "api_detail_url": "https://comicvine.gamespot.com/api/person/4040-9900004/",
+            "site_detail_url": "https://comicvine.gamespot.com/synthetic-writer/4040-9900004/"
+          }
+        ],
+        "team_credits": [],
+        "story_arc_credits": []
+      }
+    },
+    "issue/4000-9902002": {
+      "status_code": 1,
+      "error": "OK",
+      "results": {
+        "id": 9902002,
+        "character_credits": [
+          {
+            "id": 9900007,
+            "name": "Synthetic Nobody",
+            "api_detail_url": "https://comicvine.gamespot.com/api/character/4005-9900007/",
+            "site_detail_url": "https://comicvine.gamespot.com/synthetic-nobody/4005-9900007/"
+          }
+        ],
+        "person_credits": [],
+        "team_credits": [],
+        "story_arc_credits": []
+      }
+    }
+  }
+}

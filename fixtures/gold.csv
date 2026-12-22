@@ -1,0 +1,51 @@
+cv_issue_id,cv_volume_id,cv_volume_name,cv_issue_number,cv_cover_date,cv_store_date,stratum,expected_outcome,expected_reason,expected_gcd_series_id,expected_gcd_issue_id,notes
+1136081,166619,Batman,2,2025-12-01,2025-10-01,hard,match,,224468,2773333,CV volume name is bare 'Batman'; disambiguation depends entirely on cover date
+1198837,176699,Teen Titans,3,2027-01-01,2026-11-11,hard,match,,239508,2882034,CV volume name is bare 'Teen Titans'; disambiguation depends entirely on cover date
+1199393,91098,Detective Comics,1115,2027-01-01,2026-11-18,fresh,match,,60830,2884363,"reserved on comics.org as of 2026-11-20 with id 60830; edited before dump generation, so presence in dump unconfirmed. Verify at M-verify."
+1199380,141907,Batman/Superman: World's Finest,57,2027-01-01,2026-11-18,fresh,match,,182645,2884365,"reserved on comics.org as of 2026-11-20 with id 2884365; edited before dump generation, so presence in dump unconfirmed. Verify at M-verify."
+424492,42721,Batman,23.1,2013-11-30,2013-09-04,hard,match,,61067,1140321,"the issue number is string with dot seperating two numbers, exact same numbering in both GCD and CV"
+424983,42721,Batman,23.2,2013-11-01,2013-09-11,hard,match,,61067,1140844,"the issue number is string with dot seperating two numbers, exact same numbering in both GCD and CV"
+425892,42721,Batman,23.3,2013-11-01,2013-09-18,hard,match,,61067,1141720,"the issue number is string with dot seperating two numbers, exact same numbering in both GCD and CV"
+426805,42721,Batman,23.4,2013-11-30,2013-09-25,hard,match,,61067,1142503,"the issue number is string with dot seperating two numbers, exact same numbering in both GCD and CV"
+2476,796,Batman,100,1956-06-01,,hard,match,,141,12844,CV volume name 'Batman' is shared by more than one volume - disambiguate by start year and cover date
+183054,3816,Superman,100,1995-05-31,,hard,match,,3386,90206,CV volume name 'Superman' is shared by more than one volume - disambiguate by start year and cover date
+291122,42594,Detective Comics,1,2011-11-26,2011-09-07,hard,match,,60830,874760,CV volume name 'Detective Comics' is shared by more than one volume - disambiguate by start year and cover date
+675948,112028,Catwoman,1,2018-09-01,2018-07-04,hard,match,,126584,1822594,CV volume name 'Catwoman' is shared by more than one volume - disambiguate by start year and cover date
+292562,42692,Batman and Robin,1,2011-11-30,2011-09-14,hard,match,,60920,875778,CV volume name 'Batman and Robin' is shared by more than one volume - disambiguate by start year and cover date
+150691,25544,Batman: The Brave and the Bold,1,2009-03-01,2009-01-28,hard,match,,33598,565327,CV volume name 'Batman: The Brave and the Bold' is shared by more than one volume - disambiguate by start year and cover date
+1141901,168192,DC K.O. Knightfight,1,2026-01-01,2025-11-05,easy,match,,228621,2781697,
+1146670,168192,DC K.O. Knightfight,2,2026-02-01,2025-12-03,easy,match,,228621,2791790,
+1151938,168192,DC K.O. Knightfight,3,2026-03-01,2026-01-07,easy,match,,228621,2802555,
+1155357,168192,DC K.O. Knightfight,4,2026-04-01,2026-02-04,easy,match,,228621,2811267,
+55304,7207,Batman: Gotham Knights,10,2000-12-01,,easy,match,,7770,73857,
+55305,7207,Batman: Gotham Knights,11,2001-01-01,,easy,match,,7770,73858,
+55306,7207,Batman: Gotham Knights,12,2001-02-01,,easy,match,,7770,73859,
+1120416,160294,Absolute Batman,10,2025-09-01,2025-07-16,easy,match,,216143,2756257,
+1109524,161944,Aquaman,5,2025-07-01,2025-05-14,easy,match,,218721,2733659,
+1116613,161311,Justice League Unlimited,8,2025-08-01,2025-06-25,easy,match,,216154,2749602,
+1099466,160394,Batman and Robin: Year One,6,2025-05-01,2025-03-19,easy,match,,216438,2717872,
+924589,141247,Batman: The Knight,5,2022-07-01,2022-05-17,easy,match,,180381,2401670,
+906202,134303,Batman: Urban Legends,12,2022-04-01,2022-02-08,easy,match,,170435,2324833,
+919188,139924,Dark Knights of Steel,6,2022-06-01,2022-04-26,easy,match,,177393,2395360,
+688300,114293,Red Hood: Outlaw,27,2018-12-01,2018-10-10,easy,match,,131873,1860605,
+506641,82863,We Are Robin,6,2016-01-31,2015-11-25,easy,match,,90343,1503729,
+580710,92947,All-Star Batman,7,2017-04-30,2017-02-08,easy,match,,105108,1673729,
+1073823,150428,Titans,16,2024-12-01,2024-10-16,easy,match,,200444,2666740,
+105306,17983,Infinite Crisis,4,2006-03-31,2006-01-18,easy,match,,14741,256144,
+1109526,161607,Batman: Dark Patterns,6,2025-07-01,2025-05-14,easy,match,,218479,2733661,
+542921,796,Batman,616a,2003-09-01,,edge,match,,86771,1677096,"CV files it as Batman (1940) #616a; GCD files the 6-page 'Hush Interlude: The Cave' as Wizard: The Comics Magazine #0 (2003-09)"
+132433,153647,JLA Secret Files 2004,1,2004-11-01,,edge,match,,12160,216434,special - verify whether GCD files it as its own series
+1042817,156490,Batman/Superman: World's Finest 2024 Annual,1,2024-03-01,2024-01-30,edge,match,,208349,2604483, annual - verify whether GCD files it as its own series
+1136102,167322,Justice League: The Omega Act Special,1,2025-12-01,2025-10-01,edge,match,,227605,2769869,special or annual - verify whether GCD files it as its own series
+1154082,170307,DC K.O.: The Kids Are All Fight Special,1,2026-03-01,2026-01-28,edge,match,,231517,2800131,special or annual - verify whether GCD files it as its own series
+53101,3109,Batman Annual,10,1986-07-01,1986-05-22,edge,match,,1468,71539,special or annual - verify whether GCD files it as its own series
+694875,96128,Batman Annual,3,2019-02-01,2018-12-12,edge,match,,109697,1880638,special or annual - verify whether GCD files it as its own series
+78434,158754,Green Lantern Secret Files And Origins,3,2002-07-01,,edge,match,,7774,98182,special or annual - verify whether GCD files it as its own series
+111101,18797,Sinestro Corps Special,1,2007-08-01,2007-06-27,edge,match,,25360,361401,special or annual - verify whether GCD files it as its own series
+1054262,158027,Absolute Power 2024 FCBD Special Edition,1,2024-07-01,2024-05-04,easy,match,,211595,2626714,
+487464,81653,Divergence FCBD Special Edition,1,2015-06-01,2015-05-02,easy,match,,88986,1349456,
+1197531,177712,DC All In Saga: Darkseid vs. the World,1,2026-12-01,2026-10-28,easy,match,,240807,2869971,
+946052,144955,Dark Knights of Steel: Tales From the Three Kingdoms,1,2022-11-01,2022-09-06,easy,match,,188860,2428669,
+1198147,166619,Batman,15,2027-01-01,2026-11-04,fresh,match,,224468,2879285,published near the dump date (~2026-11-15) - verify whether it is already present
+1198158,177877,Gangs of Gotham,1,2027-01-01,2026-11-04,fresh,match,,240893,2879298,published near the dump date (~2026-11-15) - verify whether it is already present
+1198760,175730,Batman and Robin: Year One - Dynamic Duos,4,2027-01-01,2026-11-11,fresh,match,,239004,2882030,published near the dump date (~2026-11-15) - verify whether it is already present

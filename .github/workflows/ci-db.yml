@@ -1,0 +1,85 @@
+# CI-3: the full pytest suite runs as two deterministic shards, one disposable
+# Neon child per matrix job. A separate workflow on purpose: the DB-free CI-1
+# gate in ci.yml stays independent. Each matrix job creates its own one child
+# branch of the production parent per run attempt and shard through the pinned
+# nested npm form (npm@11.20.0 -> neon@9.10.0, nothing installed globally), runs
+# that shard's modules against it with a child-only admin role, and deletes it
+# in the helper's finally. The `if: always()` cleanup step below is the second,
+# idempotent deletion attempt for that shard's child; the branch's two-hour
+# expiration is the backstop if the runner is cancelled before either runs.
+#
+# At most two children exist per workflow run (the matrix is exactly shards 1
+# and 2, max-parallel 2, fail-fast false), and the top-level serialized
+# concurrency group keeps one workflow run at a time.
+#
+# No DSN or production role password is configured here: the workflow holds only
+# the Neon API key (secret), the non-secret project/parent/database/host
+# settings (variables) and the matrix shard id setting. The helper constructs
+# the child DSN in memory, masks it before any test output, and scrubs
+# NEON_API_KEY and every live-DSN variable from the pytest environment.
+
+name: CI DB
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One serialized group across every run and ref: disposable computes never
+# accumulate, and in-progress runs are not cancelled mid-provisioning.
+concurrency:
+  group: ci-db-disposable-neon
+  cancel-in-progress: false
+
+jobs:
+  full-suite:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        shard: [1, 2]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+
+      - name: Install Python dependencies
+        run: python -m pip install -e ".[dev]"
+
+      - name: Install frontend dependencies
+        run: npm exec --yes --package=npm@11.20.0 -- npm ci --prefix frontend
+
+      - name: Run the full pytest suite shard on a disposable Neon branch
+        id: neon
+        env:
+          NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
+          NEON_PROJECT_ID: ${{ vars.NEON_PROJECT_ID }}
+          NEON_PARENT_BRANCH: ${{ vars.NEON_PARENT_BRANCH }}
+          NEON_PARENT_BRANCH_ID: ${{ vars.NEON_PARENT_BRANCH_ID }}
+          NEON_DATABASE: ${{ vars.NEON_DATABASE }}
+          NEON_PRODUCTION_HOST: ${{ vars.NEON_PRODUCTION_HOST }}
+          NEON_PRODUCTION_PORT: ${{ vars.NEON_PRODUCTION_PORT }}
+          LONGBOX_CI_SHARD: ${{ matrix.shard }}
+        run: python scripts/ci_neon.py run -- python scripts/ci_shard.py run --shard ${{ matrix.shard }} -- python -m pytest -q --durations=0
+
+      - name: Delete the disposable Neon branch
+        if: always()
+        env:
+          NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
+          NEON_PROJECT_ID: ${{ vars.NEON_PROJECT_ID }}
+          NEON_PARENT_BRANCH_ID: ${{ vars.NEON_PARENT_BRANCH_ID }}
+          LONGBOX_CI_BRANCH_ID: ${{ steps.neon.outputs.branch_id }}
+          LONGBOX_CI_BRANCH_NAME: ${{ steps.neon.outputs.branch_name }}
+          LONGBOX_CI_SHARD: ${{ matrix.shard }}
+        run: python scripts/ci_neon.py cleanup

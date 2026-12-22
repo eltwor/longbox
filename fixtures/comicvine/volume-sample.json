@@ -1,0 +1,45 @@
+{
+  "pages": [
+    {
+      "status_code": 1,
+      "error": "OK",
+      "limit": 2,
+      "offset": 0,
+      "number_of_page_results": 2,
+      "number_of_total_results": 3,
+      "results": [
+        {
+          "id": 900001,
+          "issue_number": "1",
+          "cover_date": "2025-01-01",
+          "store_date": "2024-11-06",
+          "name": "Synthetic One"
+        },
+        {
+          "id": 900002,
+          "issue_number": "2",
+          "cover_date": "2025-02-01",
+          "store_date": "2024-12-04",
+          "name": "Synthetic Two"
+        }
+      ]
+    },
+    {
+      "status_code": 1,
+      "error": "OK",
+      "limit": 2,
+      "offset": 2,
+      "number_of_page_results": 1,
+      "number_of_total_results": 3,
+      "results": [
+        {
+          "id": 900003,
+          "issue_number": "3",
+          "cover_date": "2025-03-01",
+          "store_date": null,
+          "name": null
+        }
+      ]
+    }
+  ]
+}

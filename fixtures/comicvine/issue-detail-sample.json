@@ -1,0 +1,31 @@
+{
+  "_comment": "Recorded ComicVine issue-detail pages for D14's per-volume deep fetch. The keys are the two issues of a real two-issue shelf volume (Batman: Bad Seeds - Gotham Central), because the endpoint is tested against the live database; the deck and description text is synthetic, so a replay cannot be mistaken for real copy. Issue 1192025 carries a deck (the preferred field); 1196600 has none and only an HTML description, which is the fallback path.",
+  "pages": {
+    "issue/4000-1192025": {
+      "status_code": 1,
+      "error": "OK",
+      "results": {
+        "id": 1192025,
+        "deck": "A body in the Gotham streets pulls two detectives into a case nobody wants.",
+        "description": "<p>Long description that should lose to the deck.</p>",
+        "character_credits": [],
+        "person_credits": [],
+        "team_credits": [],
+        "story_arc_credits": []
+      }
+    },
+    "issue/4000-1196600": {
+      "status_code": 1,
+      "error": "OK",
+      "results": {
+        "id": 1196600,
+        "deck": null,
+        "description": "<p>Rain falls on a <i>city</i> that will not answer, &amp; the second part of the story runs to its end.</p>",
+        "character_credits": [],
+        "person_credits": [],
+        "team_credits": [],
+        "story_arc_credits": []
+      }
+    }
+  }
+}

@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "longbox"
+version = "0.1.0"
+description = "Personal comic catalog: GCD + ComicVine merge with a reading tracker."
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi==0.167.0",
+    "psycopg[binary]==3.3.9",
+    "uvicorn[standard]==0.56.0",
+    # Part B prototype (D98): the per-volume tint is computed server-side from
+    # the cover bytes in the D92 disk cache — client-side extraction is a dead
+    # end because the image host sends no CORS header.
+    "pillow==13.0.0",
+    # Loaded by tests/support.py at import time; CI needs it as a direct dependency.
+    "python-dotenv==1.2.4",
+    # R7: Web Push — VAPID signing, aes128gcm payload encryption and the POST
+    # to the push service. The dispatch hook injects a fake sender in tests, so
+    # no test ever opens a socket through it.
+    "pywebpush==2.5.0",
+]
+
+[project.optional-dependencies]
+# PyYAML is a test-only dependency: M25's export is pinned by parsing the
+# block it emits, which is the only way to prove the block is YAML and not a
+# string that merely looks like it.
+dev = ["pytest==9.2.0", "ruff==0.17.7", "httpx==0.29.0", "pyyaml==6.0.4"]
+
+[tool.setuptools]
+package-dir = { "" = "backend" }
+
+[tool.setuptools.packages.find]
+where = ["backend"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["backend"]
+
+[tool.ruff]
+# D239 (CI-1): explicit correctness baseline, not a style rewrite.
+# D240: extend-exclude keeps Ruff's default exclusions (e.g. .venv) intact.
+extend-exclude = ["scripts/archive"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
+# E402: intentional bootstrap imports in scripts/tests.
+ignore = ["E402"]

@@ -1,0 +1,73 @@
+# D239/D240: CI-1 — the reproducible clean-checkout static/build gate.
+#
+# A fresh GitHub-hosted runner has no developer .env and no Postgres. Everything
+# installed here comes from committed manifests: pyproject.toml pins the direct
+# Python versions (for Python 3.13) — transitives,
+# setuptools and pip still resolve at install time — and .nvmrc pins Node
+# 26.13.0. frontend/package-lock.json is installed with `npm ci`.
+#
+# D240: every npm operation runs through npm 11.20.0 explicitly, with
+# `npm exec --yes --package=npm@11.20.0 -- npm ...`, so the runner's bundled npm
+# cannot drift from the version the lockfile was verified with. Nothing is
+# installed globally; `packageManager` alone was metadata only. CI-2: the version
+# step fails unless the complete output is exactly `11.20.0`.
+#
+# This is the DB-free gate. CI-2's DB-backed full suite lives in ci-db.yml and
+# never makes this workflow depend on a database; sharding is later still.
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+
+      - name: Install Python dependencies
+        run: python -m pip install -e ".[dev]"
+
+      - name: Lint Python (Ruff baseline)
+        run: python -m ruff check backend scripts tests
+
+      - name: CI workflow contract test
+        run: python -m pytest --noconftest tests/test_ci_workflow.py -q
+
+      - name: Enforce npm 11.20.0
+        run: test "$(npm exec --yes --package=npm@11.20.0 -- npm --version)" = "11.20.0"
+
+      - name: Install frontend dependencies
+        run: npm exec --yes --package=npm@11.20.0 -- npm ci --prefix frontend
+
+      - name: Build frontend
+        run: npm exec --yes --package=npm@11.20.0 -- npm --prefix frontend run build
+
+      - name: Frontend pure specs
+        run: >-
+          npm exec --yes --package=npm@11.20.0 -- npm --prefix frontend run test --
+          src/lib/characters.test.ts
+          src/lib/creators.test.ts
+          src/lib/editions.test.ts
+          src/lib/history.test.ts
+          src/lib/issue.test.ts
+          src/lib/lists.test.ts
+          src/lib/pills.test.ts
+          src/lib/search.test.ts
+          src/lib/text.test.ts
+          src/lib/volume.test.ts

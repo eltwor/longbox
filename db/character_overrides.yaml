@@ -1,0 +1,1256 @@
+# C1b: character merge decisions that win over the heuristics.
+#
+# Read by `python -m longbox.character_merge`. Since C1b the heuristics key a GCD
+# row on the *person*: the identity a row's disambiguation names ("Dick Grayson" for
+# a row filed as "Robin"), or the row's own name when that name is somebody's. The
+# entry then prints the person's name and lists the personas as aliases. Everything
+# the rules cannot read — a name nobody filed as a disambiguation, a person whose
+# rows name themselves several ways — is left for review. This file is the owner's
+# pen: it is applied last and wins both ways.
+#
+# `keep`   the entry to keep, by an id that survives a rebuild: `cv:<id>` for a
+#          ComicVine id, `gcd:<id>` for a GCD character id. If that row was itself
+#          folded into its person, the merge lands on the person's entry.
+# `member` the GCD character row to fold in, always `gcd:<id>`.
+#
+# A row named here is still listed in reports/C1-candidates.csv, with an
+# `override` column saying what happened to it.
+
+#
+# D119: `stand_alone` names a GCD row that is nobody's persona but its own. The row
+# takes no part in the name pass — nothing folds it, nothing folds into it — and the
+# plan writes it a member row that points at its own `canonical_character`, method
+# `manual`, so a rebuild that drops `character_member` puts the row back where the
+# owner put it. It is the only kind that can *create* a persona: `keep` is remapped
+# through the person fold and `never_merge` can only block a fold, so neither of them
+# survives a rebuild that re-proposes two mantle rows as one person.
+#
+# A row named here is still listed in reports/C1-candidates.csv, decision
+# `stand alone`, with the note below as its reason.
+stand_alone:
+  # D107's correction, made permanent. GCD files 531 ("Wonder Woman", "Princess
+  # Diana / Diana Prince", 1941) and 6004 ("Wonder Woman", "Artemis of Bana-Mighdall",
+  # 1995), and the M14 backfill folded 6004 into Diana's entry. D107 split them by
+  # hand — `scripts/d107_artemis.py` — and recorded a `never_merge` pair, which stops
+  # a propose pass from folding them *again* but cannot re-create the split after a
+  # rebuild has dropped `character_member`. This entry can: Artemis keeps her own
+  # canonical row, and her structured credits stay hers.
+  #
+  # The appearances are no longer a script's half. D126 stopped `longbox.characters`
+  # pruning a row that story text names — Diana's fifty years of credits live in story
+  # text, not in structured rows, and the rebuild used to delete her row and take her
+  # appearances with it — so a rebuild now leaves the split where D107 put it.
+  # `python scripts/d107_artemis.py` is the assertion that it did: it checks this entry,
+  # the crosswalk pin (db/character_crosswalk_overrides.yaml, cv 2048 -> gcd 531), the
+  # two member rows and the counts, and writes nothing.
+  - id: gcd:6004       # Wonder Woman | Artemis of Bana-Mighdall (1995)
+    note: Artemis of Bana-Mighdall held the Wonder Woman mantle 1995-96; D107 split her from Diana (gcd:531) by hand.
+
+  # D169, owner decision 2026-11-28 ("Batwoman = own page") on D158's open question.
+  # gcd 5873 is Batwoman's own row — 2,611 credits, 32 of them ComicVine's — and
+  # `character_member` folds it into the Kathy Kane persona (gcd 5875, method `person`,
+  # with 39422 and 39433). D158 moved ComicVine's 9052 onto it, but the page a reader
+  # reached through that pin was Kathy Kane's, so the derivation re-picked 81174 for
+  # the persona. Naming 5873 here gives Batwoman a persona of her own — the row the id
+  # and the portrait already sit on — and the Kathy Kane persona keeps hers (cv 81174),
+  # with the 1956-85 rows staying under it.
+  - id: gcd:5873       # Batwoman (Kate Kane)
+    note: D169 - Batwoman is her own page (owner 2026-11-28); gcd 5873 leaves the Kathy Kane persona it was folded into.
+
+  # D174's addendum, owner decision 2026-11-28: the remaining three of D172's four
+  # proposed lines. D172's member sync made each of these pairs mutual — the member row
+  # moved onto the named page and the reverse row still pointed at the page it was
+  # folded to years ago, so each canonical hosted the *other* row and `resolve_character`
+  # answered with somebody's numbers. Naming these three rows their own personas is what
+  # collapses each pair onto the page that names the character: measured on live
+  # 2026-11-28, each is a `relation` member of the page beside it and its own canonical
+  # holds the appearances a reader is looking for.
+  #
+  #   gcd 18297 "176-176 | Disney; of the Beagle Boys" -> own page 33045223 (13 issues);
+  #             it was a member of 33050387 "176-176" (8)
+  #   gcd 7188  "Lazarus Lane | El Diablo, DC western" -> own page 33041109 (17);
+  #             it was a member of 33082500 "Lazarus Lane" (11)
+  #   gcd 77498 "Frère Brimstone | Vince Sterling, Marvel" -> own page 33094180 (1);
+  #             it was a member of 33061630 "Brother Brimstone"
+  - id: gcd:18297      # 176-176 | Disney; of the Beagle Boys
+    note: D174 addendum - the Disney "176-176" row is its own page 33045223; D172 folded it into 33050387.
+  - id: gcd:7188       # Lazarus Lane | El Diablo, DC western
+    note: D174 addendum - Lazarus Lane's own row is the page 33041109; D172 folded it into 33082500.
+  - id: gcd:77498      # Frère Brimstone | Vince Sterling, Marvel
+    note: D174 addendum - the "Frère Brimstone" row is its own page 33094180; D172 folded it into 33061630.
+
+  # D175, owner report 2026-11-28 on /characters/33062662 and the owner's own pointer
+  # (comics.org/character/9514/): the main DC Riddler is gcd 9514 "Edward Nigma |
+  # Riddler" (1948, aliases Edward Nygma / Edward Nashton / Eddie Nygma), and that is the
+  # row the page, the ComicVine id and the story text belong on. It has no
+  # `canonical_character` row today — zero structured credits in the dump — which is the
+  # reason it needs an entry: D142's materialise step creates a row only for a GCD row a
+  # file names. Naming it here is also what stops the person pass folding it into a
+  # sibling before the merge below can fold the siblings into it.
+  - id: gcd:9514       # Edward Nigma | Riddler (1948) — the row the owner points at
+    note: D175 - gcd 9514 is the main DC Riddler the owner linked (comics.org/character/9514/); it is its own persona and it carries ComicVine's 3718.
+
+  # And the LEGO row stops being that page. gcd 26100 "Riddler | LEGO" has three story
+  # rows of its own and no relation to 9514; it held the ComicVine id only because the
+  # derived pair pass picked the lowest id in the "Riddler" bucket. With 9514 named and
+  # cv 3718 moved, this row keeps its own three credits under the LEGO label instead of
+  # printing Batman's issues.
+  - id: gcd:26100      # Riddler | LEGO
+    note: D175 - the LEGO Riddler is its own persona; the main DC Riddler's page, ComicVine id and story text are gcd 9514's (owner 2026-11-28).
+
+  # D180, owner decision 2026-11-28 on D173's side effect ("Re-pin 63590 to Mogo row").
+  # Three GCD rows are filed as Mogo — 36342 ("DC, Mogo"), 11022 ("Mogo") and 63590
+  # ("Mogo, Green Lantern von Sektor 2261", 1999, 50 story rows) — and the relation pass
+  # pairs them by "republished as", which leaves the persona depending on which row each
+  # pass happens to weigh heaviest. D172 put 11022 and 63590 on 33071850 (gcd 36342); the
+  # D173 rebuild's fresh appearance counts moved 63590 back onto 33094815 (gcd 11022) and
+  # even folded 36342 there, so the pair was mutual and each page carried the other's rows.
+  #
+  # This entry is the mechanism's precondition, not a second decision: a `merge` entry's
+  # `keep` is resolved through the person and relation folds (character_merge.propose,
+  # `entry_for`), so while 36342 is a member of 33094815 every `keep: gcd:36342` lands on
+  # 33094815 — measured: the bare merge pair moved 63590 from one Mogo row to the other
+  # and nowhere near the page the owner named. Naming 36342 its own persona is what makes
+  # 33071850 reachable, it is the line D172's report proposed for this pair, and it is
+  # what a rebuild keeps.
+  - id: gcd:36342       # Green Lantern | DC, Mogo — the persona 33071850
+    note: D180 - the "DC, Mogo" row is its own persona, so the Mogo rows have one page to fold to (D172 proposed this line).
+
+  # D226 (owner report 2026-12-10 on `#/issues/3898610`, JLA 2007 #4). Hawkgirl is two
+  # people and the shelf printed the wrong one: the pill the owner clicked carried
+  # Shiera Sanders Hall's disambiguation on a 2010s comic, because ComicVine's Hawkgirl
+  # (4005-6903, 81 appearances, every one on a 2000-or-later GCD issue) sat on gcd 5418
+  # — Shiera's row — while the woman those issues are about had no page at all.
+  #
+  # Kendra Saunders is filed by GCD five times and carries **no** `gcd_story_character`
+  # credit in any of them, so no structured credit can ever reach her: 12311 "Hawkgirl |
+  # Kendra Saunders" (1999), 14159 "Kendra Saunders | Hawkgirl" (the inverse filing),
+  # 33951/33954 (the `DC, …` duplicates) and 47401 (language 22). Story text is the only
+  # structured-in-spirit evidence (`Hawkgirl [Kendra Saunders]`, 26 rows, and the 12 bare
+  # `Hawkgirl` rows, every one 2001 or later) and the ComicVine cast names her — so the
+  # word is pinned to her and her page is created from the row the file names.
+  #
+  # 12311 is the anchor rather than 14159 because it gives the page "Hawkgirl | Kendra
+  # Saunders", the same shape as "Hawkgirl | Shiera Sanders Hall", and because it is the
+  # row the crosswalk pin names (character_crosswalk_overrides.yaml, cv 6903 -> gcd
+  # 12311). `stand_alone` is also what makes D142's materialise step create the row: it
+  # has no canonical row of its own and never had one. Being its own persona is what
+  # stops the person pass folding it into a sibling before the `text:` pins can land on
+  # it — D175's reasoning for the Riddler anchor, and D180's lesson about a `keep`
+  # following the folds.
+  - id: gcd:12311      # Hawkgirl | Kendra Saunders (1999) — Kendra's page
+    note: D226 - Kendra Saunders is gcd 12311 "Hawkgirl | Kendra Saunders" (1999), her own page, holding ComicVine's Hawkgirl (cv 6903) and the word "Hawkgirl" in story text; the row has no structured credit of its own, so D226 names it here.
+
+  # The other half of the same report, and the precondition for the five folds below:
+  # Shiera Sanders Hall is currently three pages — 33036368 (gcd 5418, 108 issues),
+  # 33087573 "Shiera Sanders | Hawkgirl" (gcd 7227/53612/53614) and 33062702 "Hawkgirl |
+  # Shiera Hall" (gcd 45859) — because the person pass folded those rows onto whichever
+  # of her filings it weighed heaviest, and the pairs ended up mutual. Naming 5418 its
+  # own persona makes it the row a `keep` cannot be re-resolved away from, which is what
+  # D175 did for its anchor: the entry the folds below name survives a rebuild.
+  - id: gcd:5418       # Hawkgirl | Shiera Sanders Hall (1940) — Shiera's page
+    note: D226 - Shiera Sanders Hall keeps ONE page (gcd 5418, the 1940 "Hawkgirl" row the owner's issue printed), and her other filings fold onto it; Kendra Saunders is a different woman (gcd 12311).
+
+  # D226c (owner ruling 2026-12-10 on D226b's two flags: "fix the pruned Red Tornado
+  # and Kathy Sutton"). Two people the shelf prints and the index cannot reach:
+  #
+  #   gcd 36274 "Red Tornado | androïde" — the android (John Smith, Ulthoon). GCD files
+  #   him four times (6051, 32625, 36274, and 19606 "John Smith | Red Tornado, an
+  #   android" — a separate page, see questions/D226c.md) and gives **none** of them a
+  #   `gcd_story_character` row. The D226b rebuild pruned his canonical row 33060880
+  #   for exactly that reason: no structured credit, no member row, no story row of its
+  #   own. With it gone the word "red tornado" re-derived onto gcd 10677 "The Red
+  #   Tornado | Ma Hunkel" — a 1940 woman — and `GET /characters/33071412` read 110
+  #   catalog / 84 read: the android's 34 text-named issues and ComicVine's 76, none of
+  #   them hers. Naming the row here gives it back: D142's materialise creates the
+  #   canonical row, the `text:` pin puts the word on it, and the crosswalk pin
+  #   (character_crosswalk_overrides.yaml, cv 1688 -> gcd 36274) moves ComicVine's
+  #   Red Tornado — 97 stored appearances, every one JLA / 52 / Infinite Crisis / JLU
+  #   2025 — off Ma Hunkel's page and onto his.
+  #
+  #   gcd 33140 "Kathy Sutton | Red Tornado's wife" (1973) — the woman herself, not
+  #   "Kathy". The story word resolved through the trailing-word fallback to gcd 40976
+  #   "Kathy Carter | The teen-age tornado" (a 1959 character, canonical 33075898, who
+  #   keeps her own 12), and ComicVine's 33254 became a row of its own (39250209)
+  #   because neither of Kathy Sutton's filings (33140 and the French duplicate 70065)
+  #   has a canonical row. 33140 is the filing with the English name and the year;
+  #   70065 is the same woman in French, and it is left unindexed — see the note in
+  #   questions/D226c.md.
+  - id: gcd:36274      # Red Tornado | androïde — the android's page
+    note: D226c - the android Red Tornado is gcd 36274 "Red Tornado | androïde"; the D226b rebuild pruned his row (no structured credit anywhere) and his 110 modern issues re-derived onto Ma Hunkel (gcd 10677), so the row is named here and the word pinned to it.
+  - id: gcd:33140      # Kathy Sutton | Red Tornado's wife (1973) — Kathy's page
+    note: D226c - Kathy Sutton is gcd 33140 "Kathy Sutton | Red Tornado's wife" (1973), not gcd 40976 "Kathy Carter" the trailing-word fallback reached; the row has no structured credit and no canonical row, so the word and ComicVine's cv 33254 are pinned to it and D142 creates it.
+
+never_merge:
+  # A floor, not a fix: the rules already keep a different person apart, and naming
+  # them here means a later loosening cannot quietly swallow an impersonator, a
+  # successor or an alternate-universe Bruce.
+  - keep: gcd:7414      # Batman | Bruce Wayne, 649 catalog appearances
+    member: gcd:40458   # Batman | Jim Gordon
+    note: Jim Gordon wore the cowl; he is not Bruce Wayne.
+  - keep: gcd:7414
+    member: gcd:39955   # Batman | Dick Grayson
+    note: An alternate-universe Batman, but a different person.
+  - keep: gcd:7414
+    member: gcd:48885   # Batman | Jason Todd
+    note: 'The "Battle for the Cowl" Batman, a different person.'
+  - keep: gcd:7414
+    member: gcd:71051   # Batman | Terry McGinnis
+    note: Batman Beyond, a different person.
+  - keep: gcd:7414
+    member: gcd:75043   # Batman | Jace Fox
+    note: The next Batman, a different person.
+  - keep: gcd:7414
+    member: gcd:36308   # Batman | Jean-Paul Valley
+    note: Azrael as Batman, a different person.
+
+  # D107: the Wonder Woman mantle, held by two people. GCD files 531 ("Wonder Woman",
+  # "Princess Diana / Diana Prince", 1941) and 6004 ("Wonder Woman", "Artemis of
+  # Bana-Mighdall", 1995), and the M14 backfill mapped 6004 into the canonical that
+  # ComicVine's Wonder Woman (2048, Diana) crosswalks onto — so Diana's page carried
+  # 192 GCD rows that were Artemis's and Diana's own row had no entry at all. The
+  # correction is `scripts/d107_artemis.py`; this entry is what stops a later propose
+  # pass from putting them back together, because the rules key on the *person* and
+  # both rows are named Wonder Woman.
+  - keep: gcd:531      # Wonder Woman | Princess Diana / Diana Prince (1941)
+    member: gcd:6004   # Wonder Woman | Artemis of Bana-Mighdall (1995)
+    note: Artemis held the mantle 1995-96; she is not Diana. Owner correction 2026-11-27.
+
+  # D173, owner report 2026-11-28 on /characters/33043973. Two people have been the
+  # Flash's Kid Flash under a name GCD files the same way: 6488 is the original Wally
+  # West (canonical 33054869, cv 23879) and 6485 is his cousin Wallace West, the second
+  # one (canonical 33043973, cv 130018), whose own `gcd_character_name_detail` rows list
+  # "Wally West" among his names as well. The name pass keys on the person, so nothing
+  # proposes a fold today — this entry is the floor that keeps a later loosening from
+  # swallowing one of them, since both rows answer the same word.
+  - keep: gcd:6488     # Wally West | original Wally West, Kid Flash / Flash
+    member: gcd:6485   # Wallace West | second Wally West, Kid Flash
+    note: D173 - Wallace West is Wally's cousin, not Wally; both rows carry the name "Wally West" in the dump.
+
+  # D174, owner report 2026-11-28 on /characters/33082008. The Charlton huntress who
+  # called herself Diana (gcd 32488, canonical 33082008, cv 74463) is not Wonder Woman,
+  # and the name pass never proposed folding them — this is the floor. It also documents
+  # the direction of the `text:` pins below: 33082008 keeps its own 127 appearances and
+  # is not a page the Wonder Woman variants may land on.
+  - keep: gcd:531      # Wonder Woman | Princess Diana / Diana Prince — canonical 33055372
+    member: gcd:32488   # Diana | Charlton; the huntress
+    note: D174 - Charlton's "Diana" is not Wonder Woman; the diana story variants are pinned to gcd 531.
+  # D175: the floor under the same report. The LEGO row and the 1948 Edward Nigma share
+  # the word and nothing else, so no later pass may fold them together in either
+  # direction, whichever row it guesses is the survivor.
+  - keep: gcd:9514
+    member: gcd:26100
+    note: D175 - the LEGO Riddler (gcd 26100) is not the main DC Riddler (gcd 9514, the owner's comics.org/character/9514/).
+
+  # D176, the owner's 2026-11-28 report on five split personas, names no floor here on
+  # purpose. Each pair below is one person filed twice — a "Harvey Dent | Two-Face,
+  # 1948-present" row beside "Two-Face | Harvey Dent", and so on for Black Canary, Starfire,
+  # Hawkman and the Elongated Man — and the fold the owner wants is the `merge` entry at the
+  # bottom of the file. A `never_merge` entry naming the same pair is the opposite
+  # statement: it is the floor that stops a fold, so writing both is a contradiction, and
+  # the floor wins (D134 downgrades the merge to "needs review"). Measured 2026-11-28 on a
+  # dry run that carried both: 5941/6688/36265/7824/11622 all stayed their own pages.
+  # The fold itself is the durable pin — a later pass that guessed the other direction would
+  # land on one of these two rows anyway, and the merge names which one survives.
+
+
+
+  # D179, the owner's 2026-11-28 report on /characters/33070293 (LoDK #122 listed). GCD row
+  # 49098 is "Wildcat | DC, Ted Grant" and carries a NON-official name detail "Lynx" (and
+  # "Chat Sauvage", which is the French for Wildcat) - so the bare word "Lynx" in a story's
+  # cast answered that row, and one person hop put it on Ted Grant's page. The floor: the
+  # Wildcat row is not the Lynx, whichever way a pass guesses.
+  - keep: gcd:76297   # Ling | Lynx, from Robin - canonical 33065676, the only DC Lynx with credit
+    member: gcd:49098  # Wildcat | DC, Ted Grant - its "Lynx" is a GCD error, not an identity
+    note: "D179 - Wildcat (gcd 49098) files a non-official Lynx alias and is not the Lynx; the word is pinned to gcd 76297."
+
+  # D226: the two Hawkgirls. Both rows are filed under the same word, and one of them is
+  # a 2010s Hawkgirl — so the floor is not decoration, it is the same statement the two
+  # `stand_alone` entries and the `text:` pins make: Shiera Sanders Hall (1940) and Kendra
+  # Saunders (1999) are two women who have worn one name, and no later pass may fold one
+  # onto the other whichever way it guesses.
+  - keep: gcd:5418     # Hawkgirl | Shiera Sanders Hall (1940) — canonical 33036368
+    member: gcd:12311  # Hawkgirl | Kendra Saunders (1999) — her own page
+    note: D226 - Kendra Saunders is not Shiera Sanders Hall; the two Hawkgirls stay two pages (gcd 5418 and gcd 12311).
+
+merge:
+  # Two filings of one man. The rules reach the same answer on their own — both rows
+  # name the identity "jim gordon" — so this entry records the decision rather than
+  # making it: if a later rewrite of the rules stops folding them, the owner's word
+  # still holds and the confidence is recorded as manual.
+  - keep: gcd:40458     # Batman | Jim Gordon
+    member: gcd:40456   # Batman | Jim Gordon, DC
+    note: James Gordon's two GCD rows are one man.
+
+  # D134: gcd 6005 is the DC Artemis row — "Artemis | Wonder Woman / Requiem", tied to
+  # 6004 by a same-person relation ("identity also held by") and by six `republished as`
+  # rows, with no story credits of its own in the 2026-11-15 dump. She is one woman with
+  # the row D107 split out, so she is a member of that persona rather than a persona of
+  # her own: the persona is what carries the ComicVine id (the `cv_link` entry below),
+  # the portrait and the page. This is also what makes the crosswalk pin above resolvable
+  # — `LIVE_CHARACTERS_SQL` counts a member row as an identity, and without one the pin
+  # would follow 6005's `republished as` link to 32586 instead.
+  - keep: gcd:6004      # Wonder Woman | Artemis of Bana-Mighdall (1995)
+    member: gcd:6005    # Artemis | Wonder Woman / Requiem
+    note: D134 - gcd 6005 is the dedicated DC Artemis row the owner found; the 6004<->6005 same-person relation says one woman.
+
+  # D66: the cross-identity fold the owner reported. GCD files this row as
+  # "Superman | Jon Kent, Lois and Clark's son" — a *description* of a character in a
+  # 1987 Groo story, not a filing of Jon Kent — and its credits (Batman #428, 1988,
+  # and 20 Groo issues from 1987 on) predate Jon Kent by three decades. The row is
+  # also the one ComicVine's own Superman (4005-1807, 4005-45116) crosswalked onto,
+  # so leaving it under Jon Kent put 425 ComicVine appearances in the wrong person.
+  # Clark's person is where both halves belong. The rules cannot see the difference
+  # from a *legitimate* son's row — gcd:44072 ("Superman | DC, Jon Kent") stays with
+  # Jon Kent — so the pen is the mechanism, and this entry is applied last.
+  - keep: gcd:6053      # Superman | Clark Kent / Kal-El
+    member: gcd:6557    # Superman | Jon Kent, Lois and Clark's son (Groo, 1987)
+    note: A Groo-era Superman cameo, not Lois's son; the credits are 1987-2016.
+
+  # Owner CSV review 2026-11-26: this row's own disambiguation is French
+  # ("identité alternative du Joker" = "alternative identity of the Joker") and GCD
+  # links the row 'alias of' gcd:32472 (Joker | DC). It is the Joker's Red Hood,
+  # not Jason Todd's; the name pass filed it under Jason Todd because all five
+  # "Red Hood" rows in the index name Jason.
+  - keep: gcd:32472     # Joker | DC — 72295's own 'alias of' target
+    member: gcd:72295  # Red Hood | identité alternative du Joker (French market, 1986)
+    note: French disambiguation = alternative identity of the Joker; relation says alias of the Joker. Not Jason Todd's Red Hood.
+
+  # Owner decision 2026-11-26 (D76 audit's one defect-class row): this French row's
+  # own disambiguation is "alias of Alba Garcia", and gcd:33803 (Alba Garcia |
+  # "Black Orchid") files the same woman from the English side. The name pass made a
+  # lone "Black Orchid" person out of 55442 because it is the only row so named; the
+  # disambiguation says it is Alba Garcia's alias. 0 shelf appearances either way.
+  - keep: gcd:33803     # Alba Garcia | Black Orchid
+    member: gcd:55442  # Black Orchid | alias of Alba Garcia (French market)
+    note: French disambiguation = alias of Alba Garcia; gcd:33803 files her as Black Orchid. Not a separate Black Orchid.
+
+  # D169, owner decision 2026-11-28 ("fold them in too"): gcd 5876 is the modern Kate
+  # Kane row (240 credits) — story text files her as "Batwoman [Kate Kane]" on 17 of
+  # the 26 read issues the row carries, and the dump's two rows name one woman. She is
+  # a member of the Batwoman persona above rather than a page of her own: the reads,
+  # the ComicVine profile and the portrait are on 33083686, and /characters/33073803
+  # resolves there.
+  - keep: gcd:5873      # Batwoman (Kate Kane), D169's stand_alone persona
+    member: gcd:5876    # Kate Kane | Batwoman (modern)
+    note: D169 - gcd 5876 (modern Kate Kane) is Batwoman herself; the owner said to fold her in.
+
+  # D180, the owner's pin itself: the third Mogo row belongs to the "DC, Mogo" persona.
+  # A `merge` entry is what a rebuild cannot re-derive away, because the merge pass applies
+  # this file last and wins both ways.
+  - keep: gcd:36342     # Green Lantern | DC, Mogo — the persona 33071850
+    member: gcd:63590   # Green Lantern | Mogo, Green Lantern von Sektor 2261 (1999)
+    note: D180 - the third Mogo row belongs to the "DC, Mogo" persona 33071850; D173's rebuild had flipped it onto 33094815.
+
+# D122: `cv_link` pins the ComicVine row a GCD row opens. The crosswalk cannot hold
+# the answer: a pair there also decides whose credits those are, and pinning
+# (9052, 5875) would resolve 9052's own 31 ComicVine credits onto 33068911 — the
+# moves D109 forbids. So the pin lives here, and `merge_character_credits` applies it,
+# refuses to null it, and refuses to re-pick `min(cv)` over it.
+#
+# `gcd` the GCD character row, which is what survives a rebuild. `cv` the ComicVine
+# character that row opens. `scripts/d109_kathy_cv.py --apply` writes this entry, so
+# the script and the file cannot disagree; a second run writes nothing.  # D175: the six rows gcd 9514's own relations point at are one man's other filings —
+  # 9514 -> 32449/35107/36818/37586 ("republished as") and 9515/33724 -> 9514 ("alias
+  # of") — and each is a piece of the Riddler whose credits hang off a row of its own.
+  # `keep` is 9514 because that is the owner's anchor, and it is `stand_alone` above so
+  # the keep is not re-resolved through the person fold first (D180's lesson: a merge
+  # keep follows the folds, and a heap of sibling rows is exactly what a fold picks up).
+  # 36818 has no canonical row at all — D134's note is why that is allowed — so the
+  # membership row it gets is the only one that names it.
+  - keep: gcd:9514      # Edward Nigma | Riddler (1948) — the owner's anchor row
+    member: gcd:9515    # Riddler | Edward Nigma (1948), an alias of 9514
+    note: D175 - gcd 9515 is an alias of gcd 9514 (the same 1948 Edward Nigma), and its own row is not a second Riddler.
+  - keep: gcd:9514
+    member: gcd:32449   # Edward Nigma | DC Comics, Le Sphinx — the row the text used to reach
+    note: D175 - gcd 32449 is filed as a republished-as of gcd 9514; the bracketed "Riddler [Edward Nigma]" text is the same man.
+  - keep: gcd:9514
+    member: gcd:33724   # Mockingbird | DC, 2015, Edward Nigma
+    note: D175 - gcd 33724 is an alias of gcd 9514 in the dump (Edward Nigma 2015).
+  - keep: gcd:9514
+    member: gcd:35107   # Edward Nigma | Riddler (1969)
+    note: D175 - gcd 35107 is a republished-as of gcd 9514.
+  - keep: gcd:9514
+    member: gcd:36818   # Edward Nigma | Riddler (no year, no credits)
+    note: D175 - gcd 36818 is a republished-as of gcd 9514 and has no canonical row of its own; this membership is what names it.
+  - keep: gcd:9514
+    member: gcd:37586   # Edward Nigma | DC, Enigmista
+    note: D175 - gcd 37586 is a republished-as of gcd 9514.
+
+  # D176: the same five pairs, folded. `keep` is the page the owner names in each case —
+  # for the Elongated Man that page is ComicVine's (canonical 465316, gcd NULL, 46
+  # ComicVine rows and no GCD row at all), which is why one entry here is keyed `cv:`.
+  # Every member is a persona of its own today, so the merge moves the membership row
+  # and the story text follows the fold (`v_character_issue` rolls a member's rows onto
+  # its page); the family each member carries (a relation member, or a person's other
+  # filings) follows the entry by D169's rule.
+  - keep: gcd:1191      # Two-Face | Harvey Dent (cv 5555) — canonical 33092715
+    member: gcd:5941    # Harvey Dent | Two-Face, 1948-present — canonical 33045587
+    note: D176 - Harvey Dent and Two-Face are one page (33092715), which is the page the owner named.
+  - keep: gcd:32683     # Dinah Laurel Lance | DC, Black Canary — canonical 33061628
+    member: gcd:6688    # Dinah Lance, the second Black Canary — canonical 33088986
+    note: D176 - the second Black Canary is Dinah Laurel Lance, so one page (33061628) rather than a "Dinah Lance" beside it.
+  - keep: gcd:6857      # Starfire, Koriand'r of Tamaran (cv 2389) — canonical 33052689
+    member: gcd:36265   # Koriand'r | Starfire — canonical 33034510
+    note: D176 - "Starfire [Koriand'r]" and bare "Starfire" are the same woman, so one page (33052689).
+  - keep: gcd:5981      # Katar Hol | Hawkman, Thanagarian (cv 81180) — canonical 33051808
+    member: gcd:7824    # Carter Hall | Hawkman — canonical 33089700
+    note: D176 - one Hawkman page (owner decision 2026-11-28) - Carter Hall's row folds into 33051808 with the two rival rows already there.
+  - keep: cv:4437       # Elongated Man (ComicVine 4005-4437; the row has no GCD id)
+    member: gcd:11622   # Ralph Dibny | Elongated Man — canonical 33044642
+    note: D176 - Ralph Dibny's GCD row folds into ComicVine's Elongated Man page (465316), which the owner named as the page.
+
+
+  # D178, the other half. Excluding the 27 junk rows takes the family's survivor with them:
+  # `propose` picks the family's survivor by its credits, and once the junk rows are out
+  # the survivor is gcd 1061's own row, so Peter's page would be split in two — the id the
+  # owner reported (33076908, gcd 74585) on one side and gcd 1061's row on the other. The
+  # file says which page the person keeps: 74585's, the one the owner has the URL of. Its
+  # own credits are the junk ones above, so its `never_index` entry above stands and it
+  # contributes no appearance itself; the seven rows that stay are folded onto it.
+  - keep: gcd:74585    # Peter Parker | Spider-Man — canonical 33076908, the page the owner reported
+    member: gcd:1061   # Peter Parker (Dutch) — 87 Marvel issue rows
+    note: D178 - the page stays Peter's own row (33076908); this row is its biggest Marvel filing.
+  - keep: gcd:74585
+    member: gcd:1132   # Spiderman (Dutch) — 16 Marvel issue rows
+    note: D178 - the same person, folded onto the page the owner reported.
+  - keep: gcd:74585
+    member: gcd:18661  # Spider-Hulk — 4 Marvel issue rows
+    note: D178 - same.
+  - keep: gcd:74585
+    member: gcd:47731  # Bag-Man — 2 Marvel issue rows
+    note: D178 - same.
+  - keep: gcd:74585
+    member: gcd:58254  # Peter Parker | Spidercide / Brutaler Peter Parker Klon — 2 Marvel issue rows
+    note: D178 - same.
+  - keep: gcd:74585
+    member: gcd:52999  # Peter Parker — one Marvel story, no issue in the index yet
+    note: D178 - same; the row carries a Marvel credit and belongs to the family.
+  - keep: gcd:74585
+    member: gcd:4878   # Spider-Man — one Marvel reprint story, no issue in the index yet
+    note: D178 - same.
+
+
+  # D179, the other half of the owner's report, and their explicit call (2026-11-28): the two
+  # Wildcat pages are one character. See reports/D179.md for the conflict this carries - gcd
+  # 72349's own row is named "Tom Bronson", DC's Wildcat II, and the dump describes him as
+  # "Son of Ted Grant (the original Wildcat) and Marilyn Bronson". The credits, though, are
+  # Wildcat's: the page's biggest series are 52 (12 issues), JLA (7), Brave and the Bold (7),
+  # Kingdom Come (3), Identity Crisis (3) - Ted Grant's JSA/52 era, not a 2006 debutant's -
+  # and the two pages already share 20 issues. The owner's decision is that they are one
+  # character, and the credits agree with the owner.
+  - keep: gcd:7770    # Ted Grant | Wildcat - canonical 33070293, the page the owner reported
+    member: gcd:72349  # Tom Bronson | Wildcat/Tomcat, DC - canonical 33065177
+    note: "D179 - the owner's call 2026-11-28: the two Wildcat pages are one character (real name Ted Grant); 20 of their issues already overlap."
+
+  # D226: Shiera Sanders Hall's other filings, folded onto her own row (gcd 5418, the
+  # 1940 "Hawkgirl" — canonical 33036368). Measured live 2026-12-10: she was three pages
+  # — 33036368 (gcd 5418, 108 issues), 33087573 "Shiera Sanders | Hawkgirl" (gcd 7227,
+  # 53612 and 53614 as `person` members) and 33062702 "Hawkgirl | Shiera Hall" (gcd
+  # 45859). The pairs were mutual, so each page hosted the other's rows and a reader
+  # reached a different one depending on which spelling a story used.
+  #
+  # 7227 is the row the bracketed text reaches first ("Hawkgirl [Shiera Hall]" resolves
+  # through "shiera hall"), so folding it is what keeps that text on the one page;
+  # 53612/53614 are the `DC, …` duplicates of the same filings and 45859/45855 the
+  # French-market pair. All six are one woman: the dump's own name details on 7227 read
+  # "Shiera Hall", "Shiera Sanders" and "Shiera Sanders Hall".
+  - keep: gcd:5418      # Hawkgirl | Shiera Sanders Hall (1940) — D226's anchor
+    member: gcd:7227    # Shiera Sanders | Hawkgirl — the row the bracketed text reaches
+    note: D226 - gcd 7227 is Shiera Sanders Hall's own filing (1940), folded onto her one page (gcd 5418, canonical 33036368).
+  - keep: gcd:5418
+    member: gcd:53612   # Hawkgirl | DC, Shiera Sanders (1967)
+    note: D226 - the `DC, …` duplicate of Shiera Sanders Hall's filing; one page (gcd 5418).
+  - keep: gcd:5418
+    member: gcd:53614   # Shiera Sanders | DC, Hawkgirl (1967)
+    note: D226 - the inverse filing of the same duplicate; one page (gcd 5418).
+  - keep: gcd:5418
+    member: gcd:45859   # Hawkgirl | Shiera Hall (French market, 1999)
+    note: D226 - "Hawkgirl | Shiera Hall" on the 1999 language-22 filing is the same woman; one page (gcd 5418).
+  - keep: gcd:5418
+    member: gcd:45855   # Shiera Hall | Hawkgirl (French market) — no canonical row of its own
+    note: D226 - the inverse of the language-22 filing; it has no canonical row of its own, so this membership is what names it.
+
+  # D226d: the android Red Tornado's second page, folded onto his first. GCD files him
+  # four times and none of the four rows carries a structured credit, so no rule derives
+  # the family: D226c materialised 36274 (the language-82 filing, "Red Tornado |
+  # androïde") for the word and pinned cv 1688 to it, while 19606 ("John Smith | Red
+  # Tornado, an android", 1973, English) had been a page of its own since before the
+  # block — canonical 33077305, 17 issues, cv 3049. The bracketed text "Red Tornado
+  # [John Smith]" resolves through its bracket to "john smith" and stays on 33077305;
+  # the bare "Red Tornado" rows are the android's 33. One man on two pages, so the
+  # survivor is the page the word lands on (36274 / 39276788) and John Smith's filing
+  # folds into it: his 17 issues follow the membership through `v_character_issue` and
+  # nothing is copied or moved. 6051 and 32625 stay dormant — no canonical row, no
+  # credit, nothing prints them, and this block creates no row.
+  - keep: gcd:36274     # Red Tornado | androïde — the android's page, canonical 39276788
+    member: gcd:19606   # John Smith | Red Tornado, an android (1973) — canonical 33077305
+    note: D226d - gcd 19606 "John Smith | Red Tornado, an android" is the android's own 1973 filing, so 33077305 becomes a member row of his one page (gcd 36274, canonical 39276788).
+
+cv_link:
+  # D158: Batwoman's id goes on gcd 5873, the row the pair 9052 -> 5873 names. Measured
+  # live 2026-11-28: 5873 holds 2,611 credits (32 of them ComicVine's) against Kathy Kane's
+  # 165, and D109 had pinned it on 5875 instead. One cv id links one canonical row, so the
+  # pin moves to 5873 and 33068911 keeps none of *this* id.
+  #
+  # What the file cannot do, and the report asks the owner: `character_member` folds 5873
+  # into 33068911 (method 'person', with 5875, 39422, 39433), so `/characters/33083686`
+  # resolves to the Kathy Kane persona and the page a reader reaches does not show this
+  # pin's row. The derivation then re-picks 81174 — Kathy Kane's own ComicVine character —
+  # for 33068911, which is the identity that page prints. Whether Batwoman should be her
+  # own persona is a merge decision (`stand_alone`/`keep`), not a crosswalk one, and D158's
+  # block left the Kate Kane personas alone.
+  - gcd: 5873          # Batwoman (a member row of the Kathy Kane persona, 33068911)
+    cv: 9052           # Batwoman (Kate Kane)
+    note: D158 - Batwoman's own row (gcd 5873, 2,611 credits) opens cv 9052; Kathy Kane's persona (gcd 5875) keeps cv 81174, her own entry.
+
+  # D158, the two rows whose ComicVine id was never set. Neither is a move — the pairs in
+  # character_crosswalk_overrides.yaml are already right (6270 -> 14009 exact, and 3727 ->
+  # 30988 after this milestone's re-pin) — but a pair alone does not keep the id: the
+  # rebuild nulls a cv id whose live pair it cannot derive, which is why these rows read
+  # NULL with a `comicvine` credit count in the hundreds.
+  - gcd: 1278         # Lex Luthor
+    cv: 41952         # Lex Luthor
+    note: D158 - the owner's survivor for Lex Luthor (gcd 1278, 392 credits) opens cv 41952; gcd 1486 'Superman's arch-enemy' keeps none.
+  - gcd: 14009        # Plastic Man
+    cv: 6270          # Plastic Man
+    note: D158 - the Plastic Man persona (gcd 14009, 122 credits, 78 of them ComicVine's) opens cv 6270.
+  - gcd: 30988        # Jim Gordon
+    cv: 3727          # James Gordon
+    note: D158 - the owner's survivor for Jim Gordon (gcd 30988, 644 credits) opens cv 3727; gcd 59836 'James Gordon' keeps none.
+
+  # D134: the DC Artemis persona (canonical 34292017, gcd 6004 + 6005) opens
+  # ComicVine's Artemis, 4005-2359. `scripts/d134_artemis.py --apply` writes this entry,
+  # so the script and the file cannot disagree. Without it the next credits run nulls the
+  # id — no crosswalk pair ends on gcd 6004 or 6005 (the pair is 2359 -> 6005, and 6005
+  # is a member, not a row) — and the page loses its portrait and its link again: exactly
+  # the state the owner reported. The portrait needs one ComicVine call of its own
+  # (`python -m longbox.comicvine.character_images`), because `cv.character` 2359 has
+  # never been asked for its picture.
+  - gcd: 6004          # Wonder Woman | Artemis of Bana-Mighdall (1995)
+    cv: 2359           # Artemis (DC)
+    note: D134 - the DC Artemis persona opens ComicVine's Artemis 4005-2359.
+
+  # D152: the owner's decision on D147's question — the Joker row that survives is the one
+  # the dump files as "Joker | DC" (gcd 32472, canonical 33039935), and ComicVine's Joker
+  # (4005-1702) opens it. The pin is what keeps the portrait and the outside link on that
+  # row: no live crosswalk pair ends on 32472 once the pair is pinned to it, and without
+  # this entry the next credits run nulls the id again. Canonical 33065379 (gcd 33298)
+  # keeps no ComicVine identity, which is the point of the move.
+  - gcd: 32472        # Joker | DC
+    cv: 1702          # Joker (DC)
+    note: D152 - the surviving Joker persona is 33039935 (gcd 32472), and it opens ComicVine's Joker 4005-1702.
+
+  # D164: the four bundles of the owner's 2026-11-28 report, in the D109/D152 shape. Each
+  # pair moved in character_crosswalk_overrides.yaml (that is the file that says who a
+  # ComicVine id *is*); the entry here is what keeps the id on the row after the next
+  # rebuild, because the rebuild nulls a cv id no live pair backs.
+  - gcd: 5582         # Selina Kyle | Catwoman
+    cv: 1698          # Catwoman
+    note: D164 - the Catwoman persona (gcd 5582, 12 member rows) opens ComicVine's Catwoman 4005-1698; the exact-name pass had put it on Holly Robinson's row (gcd 30752).
+  - gcd: 1191         # Two-Face | Harvey Dent
+    cv: 5555          # Two-Face
+    note: D164 - Harvey Dent's Two-Face row (gcd 1191) opens ComicVine's Two-Face 4005-5555, not the Earth-Two row (gcd 29211).
+  - gcd: 4314         # Kara Zor-El (the persona; 32502 is a member row)
+    cv: 2351          # Supergirl
+    note: D164 - Kara Zor-El's persona (gcd 4314, the row the rebuild keeps) opens ComicVine's Supergirl 4005-2351; Cir-El's row (gcd 13855) keeps none.
+  - gcd: 28094        # John Henry Irons | John Henry Jr.
+    cv: 2031          # Steel
+    note: D164 - the owner's decision that Steel is John Henry Irons. His persona (gcd 28094, 106 credits) opens ComicVine's Steel 4005-2031, and Hank Heywood's row (gcd 5412) keeps its own cv 30437.
+
+# D138: what a row is CALLED. Every other section here says who a row is — a keep, a
+# member, a refused pair, a persona of its own, the ComicVine row it opens — and none of
+# them survives a rebuild with the printed name intact, because `sync_characters` takes
+# the name from the dump on every upsert. So D107's hand rename of gcd 6004 lived only
+# in the live table: the next from-scratch rebuild printed "Wonder Woman" again, and the
+# characters whose story text resolves through that name re-folded with it.
+#
+# `rename` is display only. It touches `canonical_character.name` and (optionally)
+# `disambiguation`, never `cv_character_id`, never a membership row and never the
+# crosswalk. It applies to rows the rebuild just wrote, so a `gcd:` that the dump no
+# longer holds is skipped rather than resurrected, and a second run writes nothing.
+#
+# `python scripts/d107_artemis.py` asserts this entry the same way it asserts the
+# stand_alone split and the crosswalk pin.  # D175: ComicVine's Riddler (4005-3718 — 59 stored appearances, every one a main-DC
+  # volume: Batman 24, World's Finest 7, All-Star Batman 4, Infinite Crisis 3, ...)
+  # belonged to the LEGO row because the derived pass had paired it there (exact,
+  # 0.950), so the page printed Batman's issues under a "LEGO" label. The crosswalk file
+  # moves the pair (that file says whose an id *is*); this entry is what keeps the id on
+  # the row after a rebuild nulls one no live pair backs (D122).
+  - gcd: 9514
+    cv: 3718
+    note: D175 - the main DC Riddler (gcd 9514, the owner's comics.org/character/9514/) opens ComicVine's Riddler 4005-3718; the LEGO row (gcd 26100) keeps none of it.
+
+  # D183 (owner instruction 2026-11-28: "Black canary on comic vine should be this
+  # character 1689"). ComicVine's Black Canary (4005-1689, 101 stored appearances) was paired
+  # with gcd 6185 at 0.950, and gcd 6185's canonical row 33048784 is a *person* member of the
+  # D176 page 33061628 — so the id, and the 97 ComicVine credit rows behind it, sat on a row
+  # that resolves away to the page they belonged on. Measured live 2026-11-29 before this
+  # milestone: 33048784 carries 131 credit rows (97 of them ComicVine's) and a 0/0/0 stats
+  # row, while 33061628 (gcd 32683, the Dinah Laurel Lance page) reads 169 / 152 / 102 with
+  # `cv_character_id` NULL. The crosswalk file says whose the id is; this entry is what keeps
+  # it on the row after a rebuild nulls one no live pair backs (D122). 33048784 keeps its own
+  # story-text rows: only the ComicVine identity moves.
+  - gcd: 32683        # Dinah Laurel Lance | DC, Black Canary (canonical 33061628)
+    cv: 1689          # Black Canary (Dinah Laurel Lance)
+    note: D183 - the owner's call - ComicVine's Black Canary 4005-1689 opens the Dinah Laurel Lance page (gcd 32683, canonical 33061628); gcd 6185 and its row 33048784 (a person member of that page) keep none of the id.
+
+  # D226: ComicVine's Hawkgirl (4005-6903) opens Kendra Saunders's page. The crosswalk
+  # file says whose the id is; this entry is what keeps it there after a rebuild nulls an
+  # id no live pair backs (D122), and it is also what stops the pass from re-picking
+  # `min(cv)` over the abandoned Shiera row. Measured live 2026-12-10: 33036368 (gcd
+  # 5418) held 6903 and Kendra's row did not exist.
+  - gcd: 12311        # Hawkgirl | Kendra Saunders (1999)
+    cv: 6903          # Hawkgirl (Kendra Saunders)
+    note: D226 - ComicVine's Hawkgirl 4005-6903 opens Kendra Saunders's page (gcd 12311); the Shiera Sanders Hall row (gcd 5418, canonical 33036368) keeps none of it.
+
+  # D226c, the same shape on the D226b prune. ComicVine's Red Tornado (4005-1688, 97
+  # stored appearances) is the android: JLA 14, Justice League Unlimited 16 (2025-26),
+  # 52 11, Batman/Superman: World's Finest 7, Infinite Crisis 5, Green Lantern 5 — not
+  # one 1940s book. It sat on gcd 10677 "The Red Tornado | Ma Hunkel" because that is
+  # where the derived pass put it, which is 76 of the 110 issues Ma Hunkel's page was
+  # reading. The pin moves the id and `merge_character_credits` re-projects those rows
+  # onto the android's own page (gcd 36274, D226c's `stand_alone`).
+  - gcd: 36274        # Red Tornado | androïde — the android
+    cv: 1688          # Red Tornado
+    note: D226c - ComicVine's Red Tornado 4005-1688 is the android (gcd 36274); his 97 appearances are JLA, 52, Infinite Crisis, JLU and World's Finest, so the id does not belong on Ma Hunkel's 1940 row (gcd 10677).
+  # And Kathy Sutton's: ComicVine's 33254 became a canonical row of its own (39250209)
+  # because neither of her GCD filings had a page, so she printed twice on
+  # `#/issues/3898610`. The pin is what makes her one person again.
+  - gcd: 33140        # Kathy Sutton | Red Tornado's wife (1973)
+    cv: 33254         # Kathy Sutton
+    note: D226c - ComicVine's Kathy Sutton 4005-33254 opens her own GCD row (gcd 33140); with no pair to hold it, the id had a row of its own (39250209) and printed beside the text's.
+
+  # Cast repair for issue 374039 (volume 19134): the target rows whose crosswalk
+  # pin is in character_crosswalk_overrides.yaml, including the eleven rows that
+  # have no canonical_character entry yet. Naming each gcd here both materialises
+  # its row on a rebuild and keeps the ComicVine id on it.
+  - gcd: 6865         # Garfield Logan | Beast Boy / Changeling
+    cv: 3586          # Beast Boy
+    note: Cast repair for issue 374039 - Beast Boy (Garfield Logan) opens gcd 6865, not Ilshu Nor of Lallor.
+  - gcd: 28888        # Slade Wilson | Deathstroke the Terminator
+    cv: 3588          # Deathstroke
+    note: Cast repair for issue 374039 - Deathstroke (Slade Wilson) opens gcd 28888, not Tani Uiruson.
+  - gcd: 30858        # Victor Fries | Mr. Zero / Mr. Freeze
+    cv: 3715          # Mr. Freeze
+    note: Cast repair for issue 374039 - Mr. Freeze (Victor Fries) opens gcd 30858, not the Blackhawk namesake.
+  - gcd: 30773        # Rudy Jones | Parasite
+    cv: 4690          # Parasite
+    note: Cast repair for issue 374039 - Parasite (Rudy Jones) opens gcd 30773, not the 2013 Joshua Michael Allen row.
+  - gcd: 9435         # Jinx | from Teen Titans
+    cv: 5312          # Jinx
+    note: Cast repair for issue 374039 - DC's Teen Titans Jinx opens gcd 9435, not G.I. Joe's Kim Arashikage.
+  - gcd: 28638        # Baran Flinders | DC, Mammoth
+    cv: 5313          # Mammoth
+    note: Cast repair for issue 374039 - Mammoth (Baran Flinders) opens gcd 28638, not the Shi'ar Imperial Guard namesake.
+  - gcd: 7449         # Garth | Aqualad / Tempest
+    cv: 2382          # Tempest
+    note: Cast repair for issue 374039 - Tempest (Garth) opens gcd 7449, not the Shi'ar Imperial Guard namesake.
+  - gcd: 71959        # Thunder | Anissa Pierce, DC
+    cv: 3407          # Thunder
+    note: Cast repair for issue 374039 - Thunder (Anissa Pierce) opens gcd 71959, not G.I. Joe's Thunder.
+  - gcd: 29061        # Mark Scheffer | Shrapnel
+    cv: 2546          # Shrapnel
+    note: Cast repair for issue 374039 - Shrapnel (Mark Scheffer) opens gcd 29061, not the Transformers namesake.
+  - gcd: 29058        # Rock | Micah Flint, from DC
+    cv: 5298          # Rock
+    note: Cast repair for issue 374039 - Rock (Micah Flint) opens gcd 29058, not VH-1's Rock.
+  - gcd: 28621        # Iron Cross | DC, Aryan Brigade
+    cv: 57377         # Iron Cross
+    note: Cast repair for issue 374039 - DC's Iron Cross opens gcd 28621, not the Marvel namesake.
+  - gcd: 29190        # Sonar | DC, Bito Wladon
+    cv: 6946          # Sonar (original)
+    note: Cast repair for issue 374039 - ComicVine's first Sonar (Bito Wladon) opens gcd 29190, not the Transformers namesake.
+  - gcd: 29187        # Sonar | DC, Bito Wladon Jr.
+    cv: 69818         # Sonar (second)
+    note: Cast repair for issue 374039 - ComicVine's second Sonar (Bito Wladon Jr.) opens gcd 29187.
+  - gcd: 7770         # Ted Grant | Wildcat
+    cv: 7645          # Wildcat
+    note: Cast repair for issue 374039 - Wildcat (Ted Grant) opens gcd 7770, not Tom Bronson.
+  - gcd: 5944         # Giganta | Doris Zeul, Wonder Woman villain, 1998-present
+    cv: 10882         # Giganta
+    note: Cast repair for issue 374039 - Giganta (Doris Zeul) opens gcd 5944, not the 1951 Amazon namesake.
+  - gcd: 24080        # Queen Bee | DC, first Bialyan Queen Bee
+    cv: 11275         # Queen Bee
+    note: Cast repair for issue 374039 - the first Bialyan Queen Bee opens gcd 24080, not the second Queen Bee (Beatriz).
+  - gcd: 28042        # Effigy | DC
+    cv: 11203         # Effigy
+    note: Cast repair for issue 374039 - DC's Effigy opens gcd 28042, not the Marvel Velmax namesake.
+  - gcd: 43314        # Ferrin Colos | DC, a Darkstar
+    cv: 4608          # Ferrin Colos
+    note: Cast repair for issue 374039 - Ferrin Colos opens gcd 43314.
+  - gcd: 28100        # Hammer | Boris Ulyanov, DC, People's Heroes
+    cv: 24048         # Hammer
+    note: Cast repair for issue 374039 - Hammer (Boris Ulyanov) opens gcd 28100.
+  - gcd: 12458        # Mister Terrible | DC villain
+    cv: 51355         # Mister Terrible
+    note: Cast repair for issue 374039 - Mister Terrible opens gcd 12458.
+  - gcd: 29185        # Silver Monkey | DC
+    cv: 51731         # Silver Monkey
+    note: Cast repair for issue 374039 - Silver Monkey opens gcd 29185.
+  - gcd: 29065        # Dr. Sam Ellis | DC, Skorpio
+    cv: 23549         # Skorpio
+    note: Cast repair for issue 374039 - Skorpio (Dr. Sam Ellis) opens gcd 29065.
+  - gcd: 6419         # Space Ranger | Rick Starr
+    cv: 11260         # Space Ranger
+    note: Cast repair for issue 374039 - Space Ranger (Rick Starr) opens gcd 6419.
+  - gcd: 10631        # Tremor | Superior Five
+    cv: 58802         # Tremor
+    note: Cast repair for issue 374039 - Tremor (Superior Five) opens gcd 10631.
+  - gcd: 29303        # Volcano Man | Challengers of the Unknown villain
+    cv: 38790         # Volcano Man
+    note: Cast repair for issue 374039 - Volcano Man opens gcd 29303.
+
+rename:
+  - id: gcd:6004       # Wonder Woman | Artemis of Bana-Mighdall (1995)
+    name: Artemis
+    # The disambiguation D107 left on the live row, spelled out here so the rebuild
+    # prints the same two strings the owner already sees on the page.
+    disambiguation: of Bana-Mighdall; held the Wonder Woman mantle 1995-96, later Requiem
+    note: D107 renamed this row by hand; D138 makes the rebuild print it.
+
+  # D226d: the android's page prints the disambiguation of the filing that survived it,
+  # and 36274 is the language-82 row, so the page read "Red Tornado | androïde". The
+  # owner's label is English and says which Red Tornado: the android, in DC's books.
+  # Display only, like the entry above, and the only string this block changes on screen.
+  - id: gcd:36274      # Red Tornado | androïde — the android, canonical 39276788
+    name: Red Tornado
+    disambiguation: DC, an android
+    note: D226d - the android's one page prints "Red Tornado | DC, an android" rather than the language-82 "androïde".
+
+# D173: `drop_name` says a name the dump files under a row is NOT that row's.
+# `rename` gives a row the name the owner calls it; this is the other half of the same
+# problem, and the only way to take one away. `canonical_character_name` is derived from
+# `gcd.gcd_character_name_detail` on every rebuild, so a name the dump files under the
+# wrong row comes back each time it runs — a hand delete would be undone by the next one.
+#
+# `id`   the GCD row the name is filed under, always `gcd:<id>`, for `rename`'s reason.
+# `name` the name as the dump spells it: `canonical_character_name.name` is compared
+#        verbatim, and only that one row loses it. Display only — it changes what the
+#        page prints and what a search matches, never who a credit belongs to.
+#
+# `python -m longbox.characters` is the run that applies it, in the same transaction as
+# the story-text pins.
+drop_name:
+  # D173, owner report 2026-11-28 on /characters/33043973. GCD's own name details for
+  # Wallace West (6485) list "Wally West" — his cousin's name — so the second Kid Flash's
+  # page prints the first one's name beside its own, and a search for "Wally West" answers
+  # two characters. The `text:` pin below decides who the *word* means; this decides what
+  # the row is called. Wallace keeps his official name and his own two aliases.
+  - id: gcd:6485       # Wallace West | second Wally West, Kid Flash
+    name: Wally West
+    note: D173 - "Wally West" is the original Wally's name (gcd 6488); Wallace West keeps "Wallace West", "Ace West" and 'Wallace "Ace" West'.
+  # The row the page actually printed it from. gcd 73962 is a `relation` member of
+  # Wallace's persona, and a character page lists every name its family answers to
+  # (D46's ALIASES_SQL), so leaving this one in place kept "Wally West" on screen even
+  # after the row above lost it. Measured 2026-11-28: `/characters/33043973` printed
+  # Ace West, "Wallace "Ace" West", "Wallace R. West", "Wally West".
+  - id: gcd:73962      # Wallace "Ace" West | republished as of 'Wallace West'
+    name: Wally West
+    note: D173 - the member row behind the same printed alias; 73962 is a member of 33043973 (method relation).
+
+# D143: `text` says what a story-text NAME means. Every other section here says who a
+# row is; this one says who a *spelling* is.
+#
+# A shelf issue's cast is read from the story's own `characters` field, which is free
+# text, and the resolver's tie-break is mechanical: it sorts every GCD row that answers
+# a name and takes the lowest id. That is what put 92 DC-published issues on a Marvel
+# persona's page — "Artemis" answers both gcd 5465 (Marvel, the lower id) and gcd 6004
+# (DC), and the tie-break chose the Marvel row. A rule cannot see the difference
+# between two people who wore the same name; the owner can.
+#
+# `name` the normalised story-text name — the file is written the way a reader writes
+#        it; the loader lowercases, strips accents and punctuation, so it compares one
+#        form (`story_characters.normalise`).
+# `id`   the GCD row the name means, always `gcd:<id>`. A `cv:` ref is an error: the
+#        resolver keys on a GCD row, and a canonical id moves on the next rebuild. An
+#        entry whose row the dump no longer holds is skipped, and `story_characters`
+#        names it in the run's `story_text_pins_skipped`.
+#
+# A pin changes text-name resolution and nothing else: not a structured credit, not a
+# canonical id, not a `rename:` entry. `python -m longbox.characters` is the run that
+# applies it.
+text:
+  # D141's finding, made permanent. The Marvel Artemis (gcd 5465, "Lindsey Stirling's
+  # Artemis", 191 credits) wins the tie-break by being the lower id, so every story
+  # whose text says "Artemis" lands on 33056501 and its DC-published issues print on a
+  # Marvel character's page. The DC row the owner means is 6004 — D107's persona, the
+  # one with the ComicVine link (4005-2359) and the portrait.
+  - name: artemis
+    id: gcd:6004
+    note: D134/D141 - "Artemis" in a story's characters field is DC's Artemis (gcd 6004), not the Marvel row gcd 5465 the lowest-id tie-break picks.
+  # D147/D152: the same bug in a word with two spellings. Thirteen canonical rows answer
+  # "Joker"; a story that writes "Joker" gets the lowest id (gcd 26109, the LEGO row),
+  # while "The Joker" lands on gcd 33298 through a `gcd_character_name_detail` row of
+  # that character and takes that bucket's own answer. Volume 796 therefore drew two
+  # Joker chips, on the LEGO persona and on 33298, and neither was the row the owner's
+  # Batman issues belong to. D147 pinned 33298 because that is where ComicVine's 1702 sat;
+  # the owner chose the other direction (2026-11-28, D152): the row the file *calls*
+  # "Joker | DC" — gcd 32472, canonical 33039935 — is the survivor, and the ComicVine
+  # identity moves to it by the `cv_link` entry and the crosswalk pin below rather than
+  # the row moving to the identity. `story_characters.word_family` is what makes one pin
+  # cover both spellings.
+  - name: joker
+    id: gcd:32472
+    note: D147/D152 - "Joker" and "The Joker" in a story's characters field are DC's Joker (gcd 32472, "Joker | DC", canonical 33039935), not the LEGO row (gcd 26109) the lowest-id tie-break picks.
+
+  # D164 (owner report 2026-11-28, the five bundles), in D143's shape. Each of these
+  # words answers several GCD rows, and the lowest-id tie-break — or an exact name in a
+  # `gcd_character_name_detail` row of a different character — lands on the wrong one.
+  # The pins name the row the person actually is, measured on the live dump: the row that
+  # is that person, and among rows that are the same person the one holding the credits
+  # and the owner's reads.
+  - name: catwoman
+    id: gcd:5582
+    note: D164 - "Catwoman" in a story's characters field is Selina Kyle (gcd 5582, the Catwoman persona, 211 credits and 49 read issues), not the LEGO row (gcd 26098) the tie-break picks.
+  - name: selina kyle
+    id: gcd:5582
+    note: D164 - "Selina Kyle" is the same persona (gcd 5582); the word already resolved there and the pin keeps it there through a rebuild.
+  - name: two-face
+    id: gcd:1191
+    note: D164 - "Two-Face" is Harvey Dent (gcd 1191, 97 credits), not the two empty rows the name also answers (gcd 30946, 30592).
+  - name: supergirl
+    id: gcd:4314
+    note: D164 - "Supergirl" in a story's characters field is Kara Zor-El (gcd 4314, the persona whose members include 32502), not Cir-El's row (gcd 13855) that the exact name landed on.
+  - name: steel
+    id: gcd:28094
+    note: D164, owner decision Steel is John Henry Irons - "Steel" is John Henry Irons (gcd 28094, the persona with 106 credits and 27 read issues), not Hank Heywood's Steel row (gcd 5412).
+  - name: john henry irons
+    id: gcd:28094
+    note: D164 - "John Henry Irons" is the same row as "steel" (gcd 28094), so the two spellings cannot land on two pages.
+
+  # D165 (owner decision 2026-11-28 on D164's open item, "Pin to English rows"). D164's
+  # audit found three English words whose resolved row is a language variant of the same
+  # person: "Superman [Clark Kent]" (368 rows) and "Superman [also appears as Clark Kent]"
+  # (41) sit on the German "Supermann" row (gcd 5510), and "Green Lantern [Hal Jordan]"
+  # (137) on the Spanish "Lanterna Verde" row (gcd 6667). The words are English, so they
+  # belong on the English rows. The foreign rows stay — a German or Spanish edition has
+  # its own credits — they just stop absorbing the English words' story rows.
+  #
+  # The pin names the *variant*, not the bracketed word the audit prints. `parse_story`
+  # turns "Superman [Clark Kent]" into two lookup variants, "Clark Kent" and "Superman",
+  # and `resolve` never sees the composite; a pin written as "superman [clark kent]"
+  # loads (D165's first cut did) and then matches nothing. The two entries below are the
+  # variants that do the work, and they also carry the dump's plain spellings — the 29
+  # story rows that say "Clark Kent" alone were on the German row for the same reason.
+  #
+  # The gcd id, not the canonical id the audit prints: a canonical id moves on a rebuild.
+  - name: clark kent
+    id: gcd:7321
+    note: D165 - "Clark Kent", and the bracket variant inside "Superman [Clark Kent]" and "Superman [also appears as Clark Kent]", is the English Clark Kent (gcd 7321, canonical 33061867, cv 62833), not the German "Supermann" row (gcd 5510) the lowest-id tie-break picks.
+  - name: hal jordan
+    id: gcd:7530
+    note: D165 - "Hal Jordan", and the bracket variant inside "Green Lantern [Hal Jordan]", is the American Hal Jordan (gcd 7530, canonical 33089065, cv 11202), not the Spanish "Lanterna Verde" row (gcd 6667).
+
+  # D173 (owner report 2026-11-28 on /characters/33043973), D165's shape: both Wally rows
+  # carry the word, and the lowest-id tie-break picks the wrong one. gcd 6485 is Wallace
+  # West — the second Wally West, Wally's cousin, canonical 33043973, cv 130018 — and it is
+  # the lower id of the two, so 108 story rows of Wally's own era (Action Comics, Batman,
+  # JLA, 52, Identity Crisis, The New Titans) resolved onto his page; 59 of those issues
+  # are read. The variant that does the work is "wally west", inside "Flash [Wally West]",
+  # "Kid Flash [Wally West]" and "The Flash [Wally West]" — `resolve` never sees the
+  # bracket. It does not reach "Wallace West", which stays on 6485 where it belongs, and
+  # its own `drop_name` entry above keeps it out of that row's printed names.
+  - name: wally west
+    id: gcd:6488
+    note: D173 - "Wally West" in a story's characters field is the original Wally (gcd 6488, canonical 33054869, cv 23879), not Wallace West (gcd 6485) the lowest-id tie-break picks.
+
+  # D174 (owner report 2026-11-28 on /characters/33082008), D165's shape. The Charlton
+  # huntress (gcd 32488, canonical 33082008) had absorbed Wonder Woman's story text:
+  # "Wonder Woman [Diana]" on 81 issues and "Wonder Woman [Diana of Themyscira]" on 51.
+  # Neither is a name in the dump — there is no `gcd_character_name_detail` row for
+  # "Diana of Themyscira" — so both fell through `resolve`'s trailing-word rule to the
+  # plain "diana" bucket, whose lowest id is 32488. Measured 2026-11-28: 73 of the
+  # Charlton row's 127 issues are read, and they are Wonder Woman / Wonder Girl books.
+  #
+  # The pins name the resolver's own keys: "diana" is what the fallback reaches, and the
+  # three longer words are written out so the decision is legible and so a future name
+  # detail cannot move them. None of them reaches "diana adair", a different character
+  # whose row already resolves through the same fallback (see reports/D174.md).
+  - name: diana
+    id: gcd:531
+    note: D174 - "Diana" in a story's characters field is Wonder Woman (gcd 531, canonical 33055372, cv 2048), not the Charlton huntress (gcd 32488) the lowest-id tie-break picks.
+  - name: diana of themyscira
+    id: gcd:531
+    note: D174 - the bracket variant inside "Wonder Woman [Diana of Themyscira]" is Wonder Woman; no name detail exists for it, so the fallback took it to the "diana" bucket.
+  - name: diana of lost themyscira
+    id: gcd:531
+    note: D174 - "Wonder Woman [Diana of Lost Themyscira]" is the same woman (52's Lost Themyscira), and the word fell through to the "diana" bucket the same way.
+  - name: princess diana
+    id: gcd:531
+    note: D174 - "Princess Diana" (and "Wonder Woman [Princess Diana]") answered gcd 20898 "Princess | Battle of the Planets" through the "princess" bucket; the owner pinned it to Diana.
+
+  # D175, the owner's 2026-11-28 pointer. "Riddler" in a story's cast is Edward Nigma
+  # (gcd 9514), and the pin covers the spellings D147's word_family folds together, so
+  # "The Riddler" and the bracket variants ("Riddler [Edward Nigma]", "Riddler [Edward
+  # Nygma]", "Edward Nygma [Riddler]") all resolve to it. Measured before the pin: 71
+  # bracketed rows on the sibling row (33088193) and 26 on the LEGO row (33062662),
+  # which is why the LEGO page printed Batman's issues under a Riddler who lived there.
+  - name: riddler
+    id: gcd:9514
+    note: D175 - "Riddler" in a story's characters field is Edward Nigma (gcd 9514, ComicVine 3718), not the LEGO row (gcd 26100) the lowest-id tie-break used to pick.
+
+  # D176, the owner's 2026-11-28 report on five split personas. The `merge` entries below
+  # fold the membership, but the story text resolves by *name* and never consults
+  # `character_member`, so each split row kept its own text (`issue_story_character` keys
+  # the row it resolved to). These pins put the text on the page the fold names. A pin
+  # names a variant the parser produces, and the first variant of a bracketed credit is
+  # what it resolves on, so "Two-Face [Harvey Dent]" resolves through "harvey dent" and
+  # "Black Canary [Dinah Lance]" through "dinah lance" — the `text:` key is the parsed
+  # variant, not the bracketed word. Measured 2026-11-28: each of these words resolved to
+  # the split row the owner reported.
+  #
+  # The Elongated Man needs no pin and could not take one: his text already resolves to
+  # gcd 11622, and his `merge` keeps ComicVine's 465316, a canonical row with no GCD id —
+  # a `text:` pin names a GCD row, so the 35 rows stay keyed to 33044642 and reach the
+  # shelf's issue pages folded (`backend/longbox/api/issues.py` folds the cast through
+  # `character_member`, so the chip links to 465316). See reports/D176.md.
+  - name: harvey dent
+    id: gcd:1191
+    note: D176 - "Harvey Dent" and the bracket variant inside "Two-Face [Harvey Dent]" are Two-Face's own row (gcd 1191, canonical 33092715); the split row gcd 5941 was 97 issues of the same man filed twice.
+  - name: dinah lance
+    id: gcd:32683
+    note: D176 - "Dinah Lance", inside "Black Canary [Dinah Lance]", is Dinah Laurel Lance (gcd 32683, canonical 33061628), not the split row gcd 6688.
+  - name: dinah laurel lance
+    id: gcd:32683
+    note: D176 - the bracket variant inside "Black Canary [Dinah Laurel Lance]" is an alias of the split row gcd 6688; it is the same woman, so the page is gcd 32683.
+  - name: koriand'r
+    id: gcd:6857
+    note: D176 - "Koriand'r", inside "Starfire [Koriand'r]", is Starfire's page (gcd 6857, canonical 33052689, cv 2389), not the split row gcd 36265.
+  - name: carter hall
+    id: gcd:5981
+    note: D176 - "Carter Hall", inside "Hawkman [Carter Hall]", is the one Hawkman page the owner chose (gcd 5981, canonical 33051808), not the split row gcd 7824.
+
+
+  # D179: the word "Lynx" in a story's characters field is DC's Lynx (Ling), not the
+  # Wildcat row that files the alias. Measured 2026-11-28: the nine bare "Lynx" rows were
+  # Batman 467-469 ("Shadow Box", whose cast is Robin, Lynx and King Snake), Robin 2-5
+  # ("Lynx; Clyde Rawlins; Billy Hue"), Batman: Battle for the Cowl 3 and Batman: Legends of
+  # the Dark Knight 122 (the issue the owner reported - its only cast is "Lynx"). All nine
+  # are DC books, and the DC Lynx with a page is gcd 76297 (canonical 33065676), which is
+  # where the bracketed "Lynx [Ling]" spelling already lands. "Lynx Miller", the 1955
+  # Superman robber, resolves through the same word and follows it here rather than to
+  # Wildcat; he is one row and has no row of his own.
+  - name: lynx
+    id: gcd:76297
+    note: D179 - the word Lynx in a story cast is Ling (gcd 76297, canonical 33065676), not Wildcat (gcd 49098) whose non-official Lynx alias drew it.
+
+  # D226, the word itself. Two Hawkgirls are filed under one name, and the resolver's
+  # tie-break — the lowest id in the "Hawkgirl" bucket, gcd 5418 — is Shiera Sanders
+  # Hall, the 1940s-70s one. Kendra Saunders debuted in 1999, so the word in a story's
+  # cast is Kendra's on every issue that carries it: the 12 bare "Hawkgirl" rows are
+  # **all** 2001 or later, and the bracketed "Hawkgirl [Kendra Saunders]" ones reach the
+  # resolver through "kendra saunders" — which is a name detail of gcd 14159 and 47402,
+  # rows with no canonical entry, so it fell through the trailing-word rule to "kendra"
+  # and landed on gcd 63525 "Kendra | Esp" (canonical 33086671, a Spanish character with
+  # 31 issues). Measured live 2026-12-10: 26 rows on 33086671, 12 on the Shiera page.
+  #
+  # `word_family` is what makes each entry cover its own spellings, and the pin is the
+  # reason the split Shiera rows' bracketed text ("Hawkgirl [Shiera Hall]") still lands on
+  # Shiera: the parser tries the bracket's own name first, so the bare word is only ever
+  # reached by a row that names nobody else.
+  - name: hawkgirl
+    id: gcd:12311
+    note: D226 - "Hawkgirl" in a story's characters field is Kendra Saunders (gcd 12311, the 1999 row ComicVine's 6903 belongs to), not Shiera Sanders Hall (gcd 5418) the lowest-id tie-break picks; every bare Hawkgirl row on the shelf is 2001 or later.
+  - name: kendra saunders
+    id: gcd:12311
+    note: D226 - "Kendra Saunders", inside "Hawkgirl [Kendra Saunders]", is her own row (gcd 12311), not gcd 63525 "Kendra | Esp" (33086671) that the trailing-word fallback reached.
+  # The fallback itself, which the corpus needs three times over: "Hawkgirl [Kendra
+  # Sanders]" (the misspelling), the roster's own merged spelling "Hawkgirl [Kendra
+  # Shiera Saunders]" and the bare-word rule all drop their trailing words and reach the
+  # "kendra" bucket — gcd 63525's, a Spanish character whose 31 stored rows are every one
+  # of these Hawkgirl credits. This library's "Kendra" in a cast is Kendra Saunders; a
+  # Spanish book that names her namesake would need its own row before this pin matters.
+  - name: kendra
+    id: gcd:12311
+    note: D226 - the word "Kendra" in a story's cast is Kendra Saunders (gcd 12311) — the misspelling "Kendra Sanders" and the roster's "Kendra Shiera Saunders" both fall through to this bucket, which was gcd 63525 "Kendra | Esp" (33086671).
+
+  # D226c, the same defect on two more words, both created by the D226b prune.
+  #
+  # "red tornado" answered gcd 10677 "The Red Tornado | Ma Hunkel" — the 1940 woman who
+  # wore the name for a year — because the android's own row (gcd 36274) had been pruned
+  # and nothing else in the bucket was live. Measured live 2026-12-10: 34 story rows on
+  # Ma Hunkel's persona 33041679, from 1979 to 2025, and ComicVine's 76 on top of them.
+  # The android is the only Red Tornado a modern JLA issue is about, so the word is his.
+  # The pin does not reach the bracketed "Red Tornado [John Smith]" rows: the parser
+  # tries the bracket first, and "john smith" is a name of gcd 19606 — the android's
+  # other page, which `questions/D226c.md` records and this block does not merge.
+  - name: red tornado
+    id: gcd:36274
+    note: D226c - "Red Tornado" in a story's cast is the android (gcd 36274), not gcd 10677 "The Red Tornado | Ma Hunkel" the tie-break picks; every one of the 34 rows the fallback had put on Ma Hunkel is a 1979-or-later JLA-era issue.
+  # "kathy sutton" fell through the trailing-word rule to the "kathy" bucket and landed
+  # on gcd 40976 "Kathy Carter | The teen-age tornado" — a different woman, whose page
+  # 33075898 then printed Red Tornado's wife's nine issues under her own name. Her own
+  # filing is 33140 (1973), which is the row the pin names; Kathy Carter keeps hers.
+  - name: kathy sutton
+    id: gcd:33140
+    note: D226c - "Kathy Sutton" is her own filing (gcd 33140, 1973), not "Kathy Carter" (gcd 40976, canonical 33075898) the trailing-word fallback reached; Kathy Carter is a 1959 character and keeps her own issues.
+
+never_index:
+  # D177, the owner's 2026-11-28 report on /characters/33040883. GCD row 1057 is filed
+  # as "Wong" with an empty disambiguation, an empty description, no notes, no
+  # year, no relations and one official name — and the dump's own `story_character`
+  # credits put it on 11,935 stories across 1,336 series, overwhelmingly DC/Batman
+  # (Batman 1,827, Detective Comics 1,521, World's Finest 284, Nightwing 237). The
+  # credits are not a character's: Batman #1's "The Joker" is filed to Wong, "Deadly
+  # Ernest", "Bud Ugly", "Batwoman" and "Artie Zix" at once, and the dump gives Bruce
+  # Wayne's own row 1,400 credits against Wong's 11,935 — the same bulk-mis-credit
+  # signature the other top rows carry. Its own story text names it once in 11,840
+  # stories. So it is a bucket, not a person: the page drew 2,457 catalog / 410 shelf
+  # / 56 read issues of other people's comics.
+  #
+  # The fork in the milestone — exclude, or re-pin to a real Wong — was answered by
+  # the rows themselves: Kim Wong (gcd 493), Mick Wong (gcd 14030) and Dr. Strange's
+  # ally (gcd 8091 / 13123, two languages) each hold their own credits and none of
+  # these. Nothing folds into them: the bucket's appearances are not any Wong's.
+  #
+  # The verdict is a removal of the membership row, so `v_character_issue` carries none
+  # of it and the canonical row stays (the dump still credits it) with nothing on it.
+  # Reversible by deleting the entry.
+  - id: gcd:1057
+    note: D177 - gcd 1057 "Wong" is the dump's catch-all row, not a character; its membership row goes and its page draws nothing.
+
+  # D178, the owner's 2026-11-28 report on /characters/33076908 ("WHY IS PETER PARKER HERE
+  # ... in Batman volumes"). 34 GCD rows are filed as Peter Parker - his own row plus the
+  # alias suite (Dusk, Ricochet, Hornet, Prodigy, Scarlet Spider, and the translated rows
+  # Homem-Aranha, Edderkoppen, Hamahakkimies, Pokember) - and the dump's
+  # `story_character` credits put most of them on other people's comics: 27 of the 34 rows
+  # carry no Marvel-published issue at all, and 193 of the page's 202 shelf issues come
+  # from one of them (gcd 7050, "Dusk | Peter Parker", credited on 1,569 DC stories).
+  # Checked against the stories themselves: 7050 is filed on Batwing #29 and Solo's
+  # "Batman A-Go-Go!", 74585 on Batgirl's "Mother" arc (characters - Ba Bao; Kalden the
+  # Unseen), 7702 on 2000 AD's "Ro-Jaws". The same bulk mis-credit D177 found on gcd 1057.
+  #
+  # The verdict is per row, and the rule is the rows: a member row whose credits are not
+  # Marvel-published is not Peter, so it leaves the index and its appearances with it.
+  # Seven rows stay, all Marvel-published: 1061 (87 Marvel issue rows), 1132 (16), 18661
+  # (4), 47731 (2), 58254 (2), 52999 and 4878. gcd 7050 is excluded despite four genuine
+  # crossover rows (Crossover Classics, Spider-Man and Batman, Batman vs. The Incredible
+  # Hulk, Punisher / Batman - Deadly Knights) against 788 junk ones: all four are
+  # catalogue-only, none is on the shelf, and leaving the row in would keep 193 of the
+  # owner's shelf issues on Peter's page. That is the trade.
+  - id: gcd:989
+    note: "D178 - Homem-Aranha is filed as Peter Parker but its credits are Pyton (Bladkompaniet), one story; it leaves the index."
+  - id: gcd:1055
+    note: "D178 - Spider-Man (Dutch) is filed as Peter Parker but its credits are Batman Beyond 117 stories, Batman / Static 44, Batman Beyond Unlimited 30 - Terry McGinnis's books, not Peter's; it leaves the index."
+  - id: gcd:31291
+    note: "D178 - Edderkoppen (Norwegian) is filed as Peter Parker but its credits are Doc Savage 28 (Neofelis), Planete des Singes 8 (Lug), Rocketeer 2; it leaves the index."
+  - id: gcd:47132
+    note: "D178 - Scarlet Spider is filed as Peter Parker but its credits are National Comics 5 (Quality), Gwandanaland 2 - golden-age reprints; it leaves the index."
+  - id: gcd:47734
+    note: "D178 - Cosmic Spider-Man is filed as Peter Parker but its credits are Nathan Never (Sergio Bonelli), one story; it leaves the index."
+  - id: gcd:4887
+    note: "D178 - Hulk | Peter Parker, Tiros na Noite is filed as Peter Parker but its credits are Herman Hedning (Egmont), MegaPyton, Tungmetall; it leaves the index."
+  - id: gcd:50226
+    note: "D178 - Peter Parker | Pokember (Hungarian) is filed as Peter Parker but its credits are Solo 1 and DC Comics Presents - The Teen Titans 1, both DC books; it leaves the index."
+  - id: gcd:57799
+    note: "D178 - Spider-Goblin is filed as Peter Parker but its credits are Teenage Mutant Ninja Turtles Adventures 3 (Archie); it leaves the index."
+  - id: gcd:58265
+    note: "D178 - Scarlet Spider (German) is filed as Peter Parker but its credits are Batman Incorporated 1 and Absolute Batman Incorporated 1 - DC books; it leaves the index."
+  - id: gcd:6122
+    note: "D178 - Spider-Man is filed as Peter Parker but its credits are Durfal Classics 4 (Classics/Williams), De X-Mannen 1, HIP Comics 1 - a Daredevil reprint, not Spider-Man's; it leaves the index."
+  - id: gcd:6206
+    note: "D178 - Peter Parker | Spider-Man, Marvel (French) is filed as Peter Parker but its credits are Flippity & Flop, Our Fighting Forces, Our Army at War, Real Screen Comics, Hopalong Cassidy - DC golden age; it leaves the index."
+  - id: gcd:6963
+    note: "D178 - Ricochet is filed as Peter Parker but its credits are Captain N 9, Super Mario Bros. 8, Nintendo Comics System 3 (Acclaim / Valiant); it leaves the index."
+  - id: gcd:69812
+    note: "D178 - Spider-Man J is filed as Peter Parker but its credits are WWE Superstars 23 (NBM), WWE Heroes, WWE (Boom!) - wrestling books; it leaves the index."
+  - id: gcd:6995
+    note: "D178 - Hornet is filed as Peter Parker but its credits are The Legend of Zelda 2, Link, Nintendo Comics System (Acclaim / Valiant); it leaves the index."
+  - id: gcd:7050
+    note: "D178 - Dusk is filed as Peter Parker but its credits are the big one - Batwing, Solo, Batman - The World, 1,569 DC stories against 4 genuine crossover rows, see the note above; it leaves the index."
+  - id: gcd:7053
+    note: "D178 - Prodigy is filed as Peter Parker but its credits are Swamp Thing 2, House of Secrets 2, Justice League Dark - DC books; it leaves the index."
+  - id: gcd:72312
+    note: "D178 - Hornet is filed as Peter Parker but its credits are Who's Who - The Definitive Directory of the DC Universe, two stories; it leaves the index."
+  - id: gcd:72315
+    note: "D178 - Prodigy is filed as Peter Parker but its credits are The Last Temptation / La derniere tentation (SEEBD); it leaves the index."
+  - id: gcd:74141
+    note: "D178 - Green Goblin | Peter Parker, typically from alternate Earths is filed as Peter Parker but its credits are Silver Surfer 10, Thor, Marvel Icons - all Panini France; it leaves the index."
+  - id: gcd:74585
+    note: "D178 - Peter Parker | Spider-Man - the page's own row is filed as Peter Parker but its credits are Batgirl 46, Birds of Prey 17, Robin 14, Nightwing 11, Detective Comics 11 - 10 of the owner's shelf issues, and zero Marvel rows; it leaves the index."
+  - id: gcd:75783
+    note: "D178 - Hamahakkimies (Finnish) is filed as Peter Parker but its credits are Who's Who - The Definitive Directory of the DC Universe, one story; it leaves the index."
+  - id: gcd:7698
+    note: "D178 - Spiderman is filed as Peter Parker but its credits are 2000 AD 1, Judge Dredd - The Complete Case Files 1; it leaves the index."
+  - id: gcd:7702
+    note: "D178 - Spiderman | Peter Parker, Tierra-1610 is filed as Peter Parker but its credits are 2000 AD 111 (Fleetway / IPC / Rebellion), A.B.C. Warriors 17 - Tharg's books; it leaves the index."
+  - id: gcd:22598
+    note: "D178 - Peter Parker is filed as Peter Parker but its credits are The Shield 7, New Crusaders 2, The Black Hood 1 (Archie); it leaves the index."
+  - id: gcd:25504
+    note: "D178 - Lizard | Peter Parker is filed as Peter Parker but its credits are Gen 13 2, Wildstorm Universe 97 2 (Image); it leaves the index."
+  - id: gcd:37009
+    note: "D178 - Spider-Man is filed as Peter Parker but its credits are Love and Rockets - New Stories, God and Science - Return of the Ti-Girls (Fantagraphics); it leaves the index."
+  - id: gcd:42904
+    note: "D178 - Weapon VIII | Peter Parker, typically from Earth-72 is filed as Peter Parker but its credits are Hoshin Engi (Viz), one story; it leaves the index."
+
+  # D184: two more of the dump's buckets, found by the detector D184 adds to the rebuild
+  # (`python -m longbox.characters`, which writes reports/D184-catchalls.csv). Both are
+  # pure junk rows — no ComicVine anchor, no text naming them, credits spread across whole
+  # publishers — so the D177 verdict applies: the membership row goes and the page draws
+  # nothing. Measured live 2026-11-29 before the change: 2568 "Deadly Ernest | Ernest
+  # St. Ives" 6,543 story credits across 715 series (4,335 on stories with no text at
+  # all), page 1,745 / 130 / 20; 4697 "Bud Ugly" 2,663 credits across 437 series (1,553
+  # empty-text), page 815 / 34 / 4. Neither is named in any story text: 0 of 6,543 and 0
+  # of 2,663.
+  - id: gcd:2568
+    note: "D184 - gcd 2568 Deadly Ernest | Ernest St. Ives is a dump bucket, not a character (6,543 credits over 715 series, none of them text-named); its membership row goes and its page draws nothing."
+  - id: gcd:4697
+    note: "D184 - gcd 4697 Bud Ugly is a dump bucket, not a character (2,663 credits over 437 series, none of them text-named); its membership row goes and its page draws nothing."
+
+  # The same bucket's three sibling rows, which the dry run found: taking 2568 alone left
+  # 33087138 printing 44 issues, and every one of them comes from these three — the dump
+  # filing "Ernest" on other people's comics. Measured live 2026-11-29: 2569 "Ernest St.
+  # Ives | Deadly Ernest" 2 credits, 2570 "Ernest Fatal | Ernest St. Ives" 68 across 34
+  # series, 2571 "Ernest St. Ives | Ernest Fatal" 27 across 17. Their stories are Howard
+  # the Duck ("Winda Wester; Paul Same; Dr. Bong"), Star Wars ("Tusken Raiders"),
+  # Champions and Thor, and no story text in the dump names "Ernest" at all (0 of 2, 68
+  # and 27). Same verdict, same reason: the page draws nothing rather than the bucket.
+  - id: gcd:2569
+    note: "D184 - gcd 2569 is part of the Ernest bucket (2 credits, none text-named); its membership row goes so the Deadly Ernest page draws nothing."
+  - id: gcd:2570
+    note: "D184 - gcd 2570 Ernest Fatal | Ernest St. Ives is part of the same bucket (68 credits over 34 series on Howard the Duck, Thor, Champions, none text-named); its membership row goes."
+  - id: gcd:2571
+    note: "D184 - gcd 2571 Ernest St. Ives | Ernest Fatal is part of the same bucket (27 credits over 17 series, Star Wars and Howard the Duck reprints, none text-named); its membership row goes."
+
+# D184: `text_only_credits` is the weaker verdict for a row that *is* somebody. The page
+# keeps its ComicVine id, its portrait and its person members; what changes is which of
+# the dump's structured `gcd_story_character` rows may count. A credit of this row counts
+# only when the story's own `characters` text names the row, or the series it sits in
+# carries the row's name — so what is left on the page is what a reader can check against
+# the comic. Applied by `longbox.characters` in the same transaction as the rebuild, before
+# the text and structured readings are folded together.
+#
+# `id` the GCD row, always `gcd:<id>`: the filter compares against the row's printed name,
+#      which is `canonical_character.name` — the owner's `rename` if there is one.
+# Reversible by deleting the entry: the next rebuild puts the structured credits back.
+text_only_credits:
+  # D184, the conflated row the owner's 2026-11-29 instruction ("let's do 2") names.
+  # gcd 5873 "Batwoman | Kathy Kane, 1956-1985" anchors the page 33083686 (cv 9052, Kate
+  # Kane's rows as person members). Measured live before the change: 12,198 structured
+  # credits across 1,362 series, 8,132 of them on stories with no `characters` text at all,
+  # and 7 whose text names "Batwoman" — the rest is the dump billing her on other people's
+  # comics (the same bulk mis-credit D177 found on gcd 1057). The page printed
+  # 2,693 / 478 / 101 issues as a result.
+  #
+  # What must survive: cv 9052's own 32 issue credits — the RH:O #28-30 appearances (gcd
+  # issues 1872553 / 1878662 / 1905219) among them — because those come from ComicVine,
+  # not from this row's structured credits. Nothing in this entry touches the `comicvine`
+  # source.
+  - id: gcd:5873
+    note: "D184 - Batwoman | Kathy Kane is a real page but the dump's structured credits for gcd 5873 are a bucket (12,198 credits, 7 text-named); only credits the story text or a Batwoman series supports count."
+
+  # D186 (owner report 2026-11-29 on /characters/33044654: "credits kinda seem
+  # gibberish; he never appears in 52 and he's listed there"). The main Jason Todd page
+  # (gcd 32430) is right; what made it read as gibberish is eleven member rows the person
+  # pass folded in by the *name* "Jason Todd" / "Red Hood", and every one of them is a
+  # different man's credits. Measured live 2026-11-29, each row with the series its credits
+  # actually land on:
+  #
+  #   7598  "Red Hood | Jason Todd"      138 credits: X-Men: Blue 14, All-New X-Men 11,
+  #                                      X-Men 8, Guardians of the Galaxy 6, Deadpool ...
+  #                                      Marvel's Red Hood, not DC's
+  #   14812 "Red Hood | DC, unspecified" 78: Special Strange 22, Titans 10, X-Men Extra 4,
+  #                                      Ultimate X-Men 4, Wolverine 3 - the French Marvel
+  #                                      reprints of the same Marvel row
+  #   48459 "Wingman | Jason Todd"       34: Les Asgardiens de la Galaxie and its siblings
+  #   58227 "Jason Todd | Robin, Red Hood" 28: Western Gunfighters 5, Apache Kid 4, Apache
+  #                                      Skies 2 - the western Red Hood, Apache Kid's enemy
+  #   63244 "Robin | Jason Todd"          6: TV Century 21 5, Action 21 1
+  #   58216 "Robin | Jason Todd"          3: Teenage Mutant Ninja Turtles Adventures
+  #   32431 "Robin | DC, Jason Todd"      2: Astro City           32432 "Red Hood | DC
+  #   Comics, Jason Todd" 2: Astro City   36402 "Jason Todd | Red Hood" 2: Nicotine
+  #   Goudron   36403 "Red Hood | Jason Todd" 13: Nicotine Goudron   55153 "Red Robin |
+  #   Jason Todd" 1 and 55154 "Nightwing | Jason Todd" 1: Venom: Deathtrap: The Vault
+  #
+  # None of them is a catch-all by D184's signature (the largest is 138 credits across 33
+  # series), so the detector never sees them; the test that finds them is the text itself.
+  # Held to `text_only_credits`, each keeps only a credit whose story names the row or
+  # whose series carries the row's name. Measured after the apply: the eleven drop 142
+  # credit rows to 18 and every one of the 18 is gcd 7598's, on DC's own Red Hood series
+  # (Red Hood/Arsenal 3, Red Hood and the Outlaws, Batman and Robin, Batman) — the series
+  # half of the filter doing its job on a row that is a second Jason filing. The other ten
+  # rows keep nothing. No gated row puts a single issue on the page.
+  #
+  # Why not `never_index` (D177/D178's verdict for a junk row): the owner's page must keep
+  # its members' identity, and the milestone asks the husk pages to resolve forward. A
+  # removal takes the membership row away and the husk becomes its own empty page; the
+  # filter keeps the membership and simply lets no credit through, which is the same page
+  # with the row still answering /characters/<id>.
+  #
+  # Left alone deliberately: 54964 "The Arkham Knight | Jason Todd, Arkhamverse" (12
+  # credits, all DC: Batman 9, Absolute Power 2, Suicide Squad: Dream-Team 1) and 48885
+  # "Batman | Jason Todd" (3 credits: Batman / Superman, The Flash) - both are Jason's own
+  # books, not other men's.
+  - id: gcd:7598
+    note: "D186 - Red Hood | Jason Todd is Marvel's Red Hood (X-Men: Blue, All-New X-Men, Guardians of the Galaxy), not DC's; no credit survives the text test."
+  - id: gcd:14812
+    note: "D186 - Red Hood | DC, unspecified lands on Special Strange, X-Men Extra, Ultimate X-Men, Wolverine - the French reprints of Marvel's Red Hood; no credit survives the text test."
+  - id: gcd:48459
+    note: "D186 - Wingman | Jason Todd credits are Les Asgardiens de la Galaxie (French Marvel); no credit survives the text test."
+  - id: gcd:58227
+    note: "D186 - Jason Todd | Robin, Red Hood credits are Western Gunfighters, Apache Kid and Apache Skies - the western Red Hood, not Jason; no credit survives the text test."
+  - id: gcd:63244
+    note: "D186 - Robin | Jason Todd credits are TV Century 21 and Action 21; no credit survives the text test."
+  - id: gcd:58216
+    note: "D186 - Robin | Jason Todd credits are Teenage Mutant Ninja Turtles Adventures; no credit survives the text test."
+  - id: gcd:32431
+    note: "D186 - Robin | DC, Jason Todd credits are Astro City; no credit survives the text test."
+  - id: gcd:32432
+    note: "D186 - Red Hood | DC Comics, Jason Todd credits are Astro City; no credit survives the text test."
+  - id: gcd:36402
+    note: "D186 - Jason Todd | Red Hood credits are Nicotine Goudron; no credit survives the text test."
+  - id: gcd:36403
+    note: "D186 - Red Hood | Jason Todd credits are Nicotine Goudron; no credit survives the text test."
+  - id: gcd:55153
+    note: "D186 - Red Robin | Jason Todd credits are Venom: Deathtrap: The Vault (Marvel); no credit survives the text test."
+  - id: gcd:55154
+    note: "D186 - Nightwing | Jason Todd credits are Venom: Deathtrap: The Vault (Marvel); no credit survives the text test."
+
+# D226e, the owner's 2026-12-10 ruling on D226d's flag. `suppress_text` names a word in
+# a story's `characters` field that is not a character at all, so the word prints no pill
+# and gives no page an appearance. It is the `text:` section's counterpart: `text:` says
+# which row a *spelling* means, this says the spelling means nobody.
+#
+# Why it cannot be the sections beside it:
+#
+#   `never_index`   takes away a *GCD row*. A text word has no row to take: it resolves
+#                   to whichever row the resolver picks, and this word happened to pick
+#                   a real character's.
+#   `text:`         pins a word *to* a row. There is no row here to pin it to, and a pin
+#                   on a row the dump does not hold is skipped by `proven_pins`.
+#   `drop_name`     takes a name off a row's printed name set — the row still answers.
+#                   The problem is the reverse: nobody is answering, and the word is not
+#                   a person.
+#
+# So the verdict is applied where the cast rows are *written*: `longbox.story_characters.sync`
+# produces neither an `issue_story_character` row nor a `_story_text_pairs` row for a
+# suppressed name, which is why the word leaves the issue's pills and the page's count
+# rather than being flagged anywhere. It has to be a sync-time verdict and not a
+# request-time one: the API image does not carry `db/`, so nothing at request time can
+# read this file.
+#
+# `name`   the name as GCD prints it. It is normalised through
+#          `story_characters.normalise` here, the same way `text:` is, and compared by
+#          exact equality — never by substring or by prefix. `Captain John Smith` is this
+#          entry; `John Smith` (the android's own 1973 filing) and `Red Tornado` are
+#          different words and are untouched.
+# Reversible by deleting the entry: the next rebuild writes the row back.
+suppress_text:
+  # D226e. GCD issue 16128 is a historical story — Pocahontas, Buffalo Bill, Annie
+  # Oakley, George Washington, Betsy Ross, Running Deer — whose `characters` field also
+  # names the Virginia Company's Captain John Smith, a man in the story and not a
+  # character of the comic. The resolver had landed the word on gcd 19606 `John Smith |
+  # Red Tornado, an android` long before D226d, and D226d's fold of that row onto the
+  # android's page (canonical 39276788) is what made the false appearance visible: the
+  # android's page carried 113 catalog issues, one of them this colonial story, and the
+  # issue printed a `Captain John Smith` pill linking to a DC android.
+  #
+  # Nothing else in the dump answers the word: GCD's own explorer row is 49731 `John
+  # Smith | historical English explorer, generic`, with no canonical row, so the owner's
+  # ruling is that the name leaves the index entirely — no pill, no page, no appearance —
+  # and the android reads 112. Every other unlinked cast name on the shelf keeps printing
+  # exactly as it does today; this is one word, not a rule about unlinked names.
+  - name: Captain John Smith
+    note: D226e - "Captain John Smith" on gcd issue 16128 is the Virginia Company's captain in a historical story, not a character; the word writes no cast row and gives the android Red Tornado (39276788) no appearance.
+

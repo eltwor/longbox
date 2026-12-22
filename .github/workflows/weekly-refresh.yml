@@ -1,0 +1,79 @@
+# D233: the Wednesday refresh, on GitHub's clock.
+#
+# The runner itself is `scripts/weekly_refresh.py` (D232) and it is stdlib-only, so
+# this file only has to start the image's own python3. The cron is deliberately
+# coarse — every fifteen minutes through the Wednesday hours 09:00-14:00 UTC —
+# because the script carries the exact window: Wednesdays 12:00-12:29
+# Europe/Warsaw, read through `zoneinfo` rather than a written-down UTC offset, so
+# CET and CEST are both right without a second DST rule living here that could
+# disagree with it. A fire outside that window makes no request, sends nothing and
+# exits 0, which is what most of these fires are.
+#
+# The cron's hour range is 9-14 because GitHub delays scheduled runs by up to an
+# hour under load; the 14:00-14:45 fires are there so a delayed one still lands
+# somewhere. D238 widened it from 9-13 (and that edit is what re-registered the
+# schedule on the default branch: on 2026-12-16 no scheduled run existed at all).
+#
+# Scheduled workflows run only from the repository's default branch: this file
+# reaches `main` through the daily `publish:main` snapshot of `master`
+# (`scripts/daily-publish.sh`). The secrets are set by the owner under repo
+# Settings -> Secrets -> Actions; HOSTING.md "Weekly Wednesday refresh" has the
+# sequence.
+
+name: Weekly refresh
+
+on:
+  schedule:
+    # Wednesday, every fifteen minutes, 09:00-14:00 UTC. The 12:00 and 12:15 fires
+    # are the ones inside the window; the rest are cheap no-ops that also absorb
+    # GitHub's own scheduling delay. The last fire of the day is 14:45.
+    - cron: "*/15 9-14 * * 3"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "ping: wake the API and read its status (no ComicVine calls). full: the real refresh, on any day."
+        type: choice
+        options:
+          - ping
+          - full
+        default: ping
+
+permissions:
+  contents: read
+
+# A full run can outlast the fifteen-minute spacing (the script waits up to 600 s
+# for the drain), so two fires must not overlap. A queued fire that starts after
+# 12:29 no-ops, which is the right outcome.
+concurrency:
+  group: weekly-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run the Wednesday refresh
+        env:
+          # References only: the values live in repo Settings -> Secrets -> Actions.
+          LONGBOX_SESSION_SECRET: "${{ secrets.LONGBOX_SESSION_SECRET }}"
+          NOTIFY_WEBHOOK_URL: "${{ secrets.NOTIFY_WEBHOOK_URL }}"
+          LONGBOX_API_ORIGIN: "${{ secrets.LONGBOX_API_ORIGIN }}"
+          # A scheduled fire is the real run; a manual one is `ping` unless asked
+          # for `full`, which carries `--force` so it works on any day (D238).
+          EVENT: "${{ github.event_name }}"
+          MODE: "${{ inputs.mode || 'ping' }}"
+        run: |
+          # ubuntu-latest ships python3; if the image has no bare `python`, point one
+          # at it rather than installing anything (the runner is stdlib-only).
+          if ! command -v python >/dev/null 2>&1; then python() { python3 "$@"; }; fi
+          if [ "$EVENT" = "workflow_dispatch" ] && [ "$MODE" != "full" ]; then
+            ARGS="--ping-only"
+          elif [ "$EVENT" = "workflow_dispatch" ]; then
+            ARGS="--force"
+          else
+            ARGS=""
+          fi
+          python scripts/weekly_refresh.py $ARGS

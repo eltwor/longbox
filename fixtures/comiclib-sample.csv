@@ -1,0 +1,9 @@
+issue_id,volume_id,issue_number,publisher,volume_name,volume_start_year,published_date,cover_date,issue_name,writer
+1,10,1,Example Comics,Example Man,2020,2020-01-08,2020-03-01,The Beginning,"Ada Example, Ben Sample"
+2,10,1.5,Example Comics,Example Man,2020,,2020-04-01,,
+3,10,616a,Example Comics,Example Man,2020,2020-05-06,,,Cy Example
+4,11,23.10,Example Comics,Other Example,2021,2021-01-01,2021-03-01,,"Ada Example"
+5,11,23.1,Example Comics,Other Example,2021,2021-01-02,2021-03-01,,Ada Example
+6,11,10,Example Comics,Other Example,2021,2021-02-03,2021-04-01,"  Spaced   Title  ","Ada Example,  Ben   Sample"
+7,11,0,Example Comics,Other Example,2021,2021-03-04,2021-05-01,,
+8,11,1000000,Example Comics,Other Example,2021,2021-04-05,2021-06-01,,

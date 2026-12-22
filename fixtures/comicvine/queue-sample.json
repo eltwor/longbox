@@ -1,0 +1,28 @@
+{
+  "volumes": [
+    {
+      "id": 990101,
+      "name": "Queue Sample A",
+      "publisher": { "id": 9901, "name": "Sample Publisher" },
+      "count_of_issues": 6,
+      "last_issue": { "id": 880006 },
+      "date_last_updated": "2026-11-20 00:00:00"
+    },
+    {
+      "id": 990102,
+      "name": "Queue Sample B",
+      "publisher": { "id": 9901, "name": "Sample Publisher" },
+      "count_of_issues": 3,
+      "last_issue": { "id": 880013 },
+      "date_last_updated": "2026-11-20 00:00:00"
+    },
+    {
+      "id": 990103,
+      "name": "Queue Sample C",
+      "publisher": { "id": 9901, "name": "Sample Publisher" },
+      "count_of_issues": 2,
+      "last_issue": { "id": 880023 },
+      "date_last_updated": "2026-11-20 00:00:00"
+    }
+  ]
+}

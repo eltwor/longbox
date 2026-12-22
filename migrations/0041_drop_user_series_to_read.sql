@@ -1,0 +1,12 @@
+-- M18 owner amendment (2026-11-24, after D4b): To read is derived, never stored.
+--
+-- `GALLERY_SQL` computes `to_read = read_count = 0 and not reading`, and the Library's
+-- tab never consulted this table — D4b left it in place only because its endpoints still
+-- answered. A stored mark that nothing reads is a second answer to a question the data
+-- already answers, and `user_series_to_read` also cost a table in the slim database M18
+-- builds. So it goes: the table, the three endpoints and the frontend call with it.
+--
+-- Any rows here were D3 toggle marks the derived rule supersedes, so there is nothing to
+-- carry over and nothing to migrate. This is an app schema change, not part of the GCD
+-- slim load, which never touches a user table.
+drop table if exists user_series_to_read;

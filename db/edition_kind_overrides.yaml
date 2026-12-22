@@ -1,0 +1,38 @@
+# D12: edition kinds the derivation cannot get right.
+#
+# Read by `python -m longbox.edition_kind --apply`. Since D12 a collection's badge is
+# derived from the book itself: the title says "omnibus" -> Omnibus; 25 or more issues
+# or 800 or more pages -> Compendium; any other collection -> Trade. A single issue
+# keeps its binding (Hardcover / Paperback / Squarebound / Stapled). That rule gets
+# The 52 Omnibus and a 6-issue trade right without anybody deciding anything, and it is
+# the default for all 8,587 editions.
+#
+# This file is the owner's pen: a row here wins over the derivation, both ways. It is
+# applied last, and a book removed from this file goes back to what the rules say.
+#
+# `edition` is a **GCD issue id**, the handle that survives a rebuild (an internal
+# database id would not): `gcd:123456`, or a bare number. To find one, ask:
+#
+#     python -m longbox.edition_kind --find "52 omnibus"
+#
+# It prints each candidate's display title, the kind the derivation gives it now, and
+# the `gcd:` id to paste here.
+#
+# `kind` is one of: omnibus, compendium, trade, single, hardcover, paperback,
+# squarebound, stapled. Naming a binding word is how a book that is a collection by
+# content but a hardcover to the eye stays labelled Hardcover.
+#
+# `note` is for the next reader of this file. It is never shown in the UI.
+#
+# Nothing is overridden today: the derivation already labels the 88 omnibuses. The two
+# shapes below are the examples, and they are comments so an apply with this file as it
+# stands clears the table rather than inventing rows.
+
+overrides: []
+# overrides:
+#   - edition: gcd:123456          # a book GCD binds as "Hardcover"
+#     kind: omnibus
+#     note: The deluxe printing is an omnibus; GCD calls every binding a hardcover.
+#   - edition: gcd:654321          # a 30-issue run printed as a fat paperback
+#     kind: trade
+#     note: Reads as one trade, not a compendium, whatever its size says.

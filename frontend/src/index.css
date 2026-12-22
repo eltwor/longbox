@@ -1,0 +1,207 @@
+/* The display face, in both cuts and with its optical axis (DESIGN.md, Type).
+   `index.css` in this package is the upright weight axis only, so the Prose line
+   was rendering as a synthesized oblique and the figures had no optical sizing.
+   These two entry points each carry wght 200-800 plus opsz; both are installed
+   files, never a CDN. */
+@import "@fontsource-variable/newsreader/opsz.css";
+@import "@fontsource-variable/newsreader/opsz-italic.css";
+@import "tailwindcss";
+
+@theme {
+  --color-base: #141416;
+  --color-surface: #1c1c20;
+  --color-raised: #26262b;
+  --color-line: #343439;
+  --color-line-soft: #29292e;
+  --color-body: #f0ede7;
+  --color-muted: #aaa8ae;
+  --color-dim: #98969f;
+  --color-accent: #b9a6e5;
+  --color-accent-soft: #d4c5f3;
+
+  --font-display: "Newsreader Variable", Georgia, "Times New Roman", serif;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Motion (DESIGN.md, Motion). Tailwind resolves `duration-*` from
+     `--transition-duration-*` and `ease-*` from `--ease-*`, so these are the names the
+     utilities read: `duration-press`, `duration-fast`, `duration-base`,
+     `duration-slow`, `duration-move`, `ease-out`, `ease-in`, `ease-move`. A bare
+     `--duration-base` would be a variable no utility reads. */
+  --transition-duration-press: 80ms;
+  --transition-duration-fast: 150ms;
+  --transition-duration-base: 200ms;
+  --transition-duration-slow: 300ms;
+  /* D106: movement on arrival gets its own duration and its own curve. An enter that
+     moves decouples them from the fade — opacity at `fast` with `ease-out`, movement at
+     `move` with `ease-move` — so the fade finishes while the element is still
+     travelling. One curve for both front-loads them and the move hides inside the
+     fade, which is the look the owner kept reporting as "only opacity animates". */
+  --transition-duration-move: 320ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-move: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+html {
+  font-size: 19px;
+  color-scheme: dark;
+  scroll-padding-top: 4rem;
+  --nav-clearance: 0px;
+}
+
+/* The fixed phone bar must leave the last row, keyboard focus and feedback clear. */
+@media (width < 68rem) {
+  html {
+    --nav-clearance: calc(3.75rem + env(safe-area-inset-bottom));
+    scroll-padding-bottom: var(--nav-clearance);
+  }
+}
+
+/* DESIGN.md, Mobile density (D148): below `md` the root is 17px. Every Tailwind step is
+   a `rem`, so a phone otherwise inherits a type scale chosen for a 1440px column — 19px
+   on a 360px screen spends about a fifth more width on every word while the headings
+   stop fitting beside their controls. Only `font-size` is set on `html` here: never a
+   second colour scheme, never a spacing reset. 47.99rem is `md`'s window, stated so the
+   rule and the utility cannot disagree about the breakpoint. */
+@media (max-width: 47.99rem) {
+  html {
+    font-size: 17px;
+  }
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-base);
+  color: var(--color-body);
+  font-family: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--color-accent) 85%, transparent);
+  outline-offset: 2px;
+}
+
+::selection {
+  background-color: color-mix(in srgb, var(--color-accent) 35%, transparent);
+}
+
+/* Motion, implemented (D57; DESIGN.md, Motion).
+
+   One keyframe loop: the skeleton's opacity pulse. Nothing else in the app loops. A
+   gradient shimmer would be a second animation, and the rules say never. */
+@keyframes skeleton-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* D63: a route change is a crossfade of the view, and a shared cover is the one thing
+   that travels. The browser's own defaults are a quarter-second, which is not a token;
+   these read the Motion scale instead. The cover group gets `base` because it is the
+   movement a reader follows, while the page behind it arrives in `fast`. Reduced motion
+   removes both, below. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--transition-duration-fast);
+  animation-timing-function: var(--ease-out);
+}
+
+::view-transition-group(*) {
+  animation-duration: var(--transition-duration-base);
+  animation-timing-function: var(--ease-out);
+}
+
+/* The reader asked for less movement. Opacity and colour stay — they carry state, and
+   removing them costs the only signal that something changed — while movement, size
+   and scroll stop, and View Transitions are skipped entirely.
+
+   `[data-motion-move]` is the opt-in for an element whose *whole* transition is
+   movement or size (the Collapse's rows): that rule catches it even in the frame before
+   the component's own hook has run. A mixed transition — a popover's fade plus scale —
+   drops its scale in JavaScript instead, so its fade still plays.
+
+   D96 adds the second opt-in, because a card is neither: its transition is declared in
+   the class list (`motionCard`'s shorthand, and the four-property list everywhere a
+   `translate-*`/`scale-*`/`rotate-*` utility moves something), and that class list has
+   to keep its colour and opacity beats. The selector reads the *property list* — the
+   canonical four D96 put on every transition that moves — so the movement stops here
+   while the fade and the border keep their durations. Before D96 those utilities were
+   not transitioned at all, which is why the lift and the zoom snapped: nothing to
+   reduce. */
+
+/* D105: the media query is the reader's answer, and the kitchen has to be able to
+   disagree with it — the owner's Edge and Firefox have the OS setting on, so a switch
+   that only moved the JS answer left every panel snapping while the reel claimed full
+   motion. `data-motion-override` is written on the root by `forceReducedMotion`, the
+   one state both halves can see: absent is the system, `on` forces the reduction,
+   `off` refuses it. Every rule in the block is guarded, so the query applies only when
+   the attribute is absent or `on`. */
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion-override="off"]) {
+    scroll-behavior: auto;
+  }
+
+  html:not([data-motion-override="off"]) [data-motion-move],
+  html:not([data-motion-override="off"]) [class*="transition-[transform,translate,scale,rotate]"],
+  html:not([data-motion-override="off"]) [class*="translate_var(--transition-duration"] {
+    transition-duration: 0.01ms !important;
+  }
+
+  html:not([data-motion-override="off"])::view-transition-group(*),
+  html:not([data-motion-override="off"])::view-transition-old(*),
+  html:not([data-motion-override="off"])::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* The other direction: the kitchen forcing the reduction on while the media query is
+   off. The three rule sets are written out rather than shared, because CSS has no way
+   to name a rule set and `@media` cannot stand inside a selector list. */
+html[data-motion-override="on"] {
+  scroll-behavior: auto;
+}
+
+html[data-motion-override="on"] [data-motion-move],
+html[data-motion-override="on"] [class*="transition-[transform,translate,scale,rotate]"],
+html[data-motion-override="on"] [class*="translate_var(--transition-duration"] {
+  transition-duration: 0.01ms !important;
+}
+
+html[data-motion-override="on"]::view-transition-group(*),
+html[data-motion-override="on"]::view-transition-old(*),
+html[data-motion-override="on"]::view-transition-new(*) {
+  animation: none !important;
+}
+
+/* D103: the entity page's own colour (DESIGN.md, Colour).
+
+   One contextual `--tint`, set once on a page's `.entity-page` root and read only
+   inside it. The wash, the glow and the progress fill are inline styles in
+   `EntityHeader`, because a gradient and a shadow built from a per-page colour are
+   easier to read in the component that owns them; these two rules give the page's
+   cards and its read chips the same colour without a component having to know it
+   exists at all.
+
+   Both selectors are scoped to `.entity-page`, which is what makes the colour
+   contextual rather than global: outside an entity page there is no `--tint` and
+   nothing matches, so a Library card keeps the accent it has today. */
+.entity-page [data-issue-frame]:hover {
+  border-color: color-mix(in srgb, var(--tint) 60%, transparent);
+}
+
+/* The read chip's *fill* is the page's colour; its label is not. D103's fourth rule
+   is that no text takes its colour from the tint — a colour chosen for a wash is not
+   a colour chosen for 11px type — so the chip keeps `text-accent-soft` and only its
+   background answers the page. */
+.entity-page [data-pill-state="read"] {
+  background-color: color-mix(in srgb, var(--tint) 15%, transparent);
+}
+
+.entity-page [data-pill-state="read"]:hover {
+  background-color: color-mix(in srgb, var(--tint) 25%, transparent);
+}

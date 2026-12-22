@@ -1,0 +1,29 @@
+{
+  "_comment": "Recorded ComicVine character pages for D41's per-character fetch. The keys are two real linked characters on this shelf (cv 68910 Plutonium Man, cv 80940 Kala Avasti), because the endpoint is tested against the live database; the URLs are synthetic, so a replay cannot be mistaken for a real portrait. 68910 carries a super_url; 80940 carries ComicVine's img_broken.png sentinel, which must be stored as null and not as a picture.",
+  "pages": {
+    "character/4005-68910": {
+      "status_code": 1,
+      "error": "OK",
+      "results": {
+        "id": 68910,
+        "name": "Plutonium Man",
+        "image": {
+          "super_url": "https://example.invalid/portrait/d41-plutonium-man.jpg",
+          "medium_url": "https://example.invalid/portrait/d41-plutonium-man-medium.jpg",
+          "small_url": "https://example.invalid/portrait/d41-plutonium-man-small.jpg"
+        }
+      }
+    },
+    "character/4005-80940": {
+      "status_code": 1,
+      "error": "OK",
+      "results": {
+        "id": 80940,
+        "name": "Kala Avasti",
+        "image": {
+          "super_url": "https://comicvine.gamespot.com/a/uploads/scale_large/1/1/1/img_broken.png"
+        }
+      }
+    }
+  }
+}

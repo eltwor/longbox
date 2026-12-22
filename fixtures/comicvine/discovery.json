@@ -1,0 +1,1409 @@
+{
+ "publisher": {
+  "status_code": 1,
+  "error": "OK",
+  "results": {
+   "id": 10,
+   "name": "DC Comics",
+   "volumes": [
+    {
+     "id": 990000001,
+     "name": "zz-syn-001",
+     "api_detail_url": "https://comicvine.gamespot.com/api/volume/4050-990000001/",
+     "site_detail_url": "https://comicvine.gamespot.com/zz-syn-1/4050-990000001/"
+    },
+    {
+     "id": 990000002,
+     "name": "zz-syn-002",
+     "api_detail_url": "https://comicvine.gamespot.com/api/volume/4050-990000002/",
+     "site_detail_url": "https://comicvine.gamespot.com/zz-syn-2/4050-990000002/"
+    },
+    {
+     "id": 990000003,
+     "name": "zz-syn-003",
+     "api_detail_url": "https://comicvine.gamespot.com/api/volume/4050-990000003/",
+     "site_detail_url": "https://comicvine.gamespot.com/zz-syn-3/4050-990000003/"
+    },
+    {
+     "id": 990000004,
+     "name": "zz-syn-004",
+     "api_detail_url": "https://comicvine.gamespot.com/api/volume/4050-990000004/",
+     "site_detail_url": "https://comicvine.gamespot.com/zz-syn-4/4050-990000004/"
+    },
+    {
+     "id": 990000005,
+     "name": "zz-syn-005",
+     "api_detail_url": "https://comicvine.gamespot.com/api/volume/4050-990000005/",
+     "site_detail_url": "https://comicvine.gamespot.com/zz-syn-5/4050-990000005/"
+    },
+    {
+     "id": 990000006,
+     "name": "zz-syn-006",
+     "api_detail_url": "https://comicvine.gamespot.com/api/volume/4050-990000006/",
+     "site_detail_url": "https://comicvine.gamespot.com/zz-syn-6/4050-990000006/"
+    },
+    {
+     "id": 990000007,
+     "name": "zz-syn-007",
+     "api_detail_url": "https://comicvine.gamespot.com/api/volume/4050-990000007/",
+     "site_detail_url": "https://comicvine.gamespot.com/zz-syn-7/4050-990000007/"
+    },
+    {
+     "id": 990000008,
+     "name": "zz-syn-008",
+     "api_detail_url": "https://comicvine.gamespot.com/api/volume/4050-990000008/",
+     "site_detail_url": "https://comicvine.gamespot.com/zz-syn-8/4050-990000008/"
+    },
+    {
+     "id": 990000009,
+     "name": "zz-syn-009",
+     "api_detail_url": "https://comicvine.gamespot.com/api/volume/4050-990000009/",
+     "site_detail_url": "https://comicvine.gamespot.com/zz-syn-9/4050-990000009/"
+    },
+    {
+     "id": 990000010,
+     "name": "zz-syn-010",
+     "api_detail_url": "https://comicvine.gamespot.com/api/volume/4050-990000010/",
+     "site_detail_url": "https://comicvine.gamespot.com/zz-syn-10/4050-990000010/"
+    },
+    {
+     "id": 990000011,
+     "name": "zz-syn-011",
+     "api_detail_url": "https://comicvine.gamespot.com/api/volume/4050-990000011/",
+     "site_detail_url": "https://comicvine.gamespot.com/zz-syn-11/4050-990000011/"
+    },
+    {
+     "id": 990000012,
+     "name": "zz-syn-012",
+     "api_detail_url": "https://comicvine.gamespot.com/api/volume/4050-990000012/",
+     "site_detail_url": "https://comicvine.gamespot.com/zz-syn-12/4050-990000012/"
+    },
+    {
+     "id": 990000013,
+     "name": "zz-syn-013",
+     "api_detail_url": "https://comicvine.gamespot.com/api/volume/4050-990000013/",
+     "site_detail_url": "https://comicvine.gamespot.com/zz-syn-13/4050-990000013/"
+    },
+    {
+     "id": 990000014,
+     "name": "zz-syn-014",
+     "api_detail_url": "https://comicvine.gamespot.com/api/volume/4050-990000014/",
+     "site_detail_url": "https://comicvine.gamespot.com/zz-syn-14/4050-990000014/"
+    },
+    {
+     "id": 990000015,
+     "name": "zz-syn-015",
+     "api_detail_url": "https://comicvine.gamespot.com/api/volume/4050-990000015/",
+     "site_detail_url": "https://comicvine.gamespot.com/zz-syn-15/4050-990000015/"
+    },
+    {
+     "id": 990000016,
+     "name": "zz-syn-016",
+     "api_detail_url": "https://comicvine.gamespot.com/api/volume/4050-990000016/",
+     "site_detail_url": "https://comicvine.gamespot.com/zz-syn-16/4050-990000016/"
+    },
+    {
+     "id": 990000017,
+     "name": "zz-syn-017",
+     "api_detail_url": "https://comicvine.gamespot.com/api/volume/4050-990000017/",
+     "site_detail_url": "https://comicvine.gamespot.com/zz-syn-17/4050-990000017/"
+    },
+    {
+     "id": 990000018,
+     "name": "zz-syn-018",
+     "api_detail_url": "https://comicvine.gamespot.com/api/volume/4050-990000018/",
+     "site_detail_url": "https://comicvine.gamespot.com/zz-syn-18/4050-990000018/"
+    },
+    {
+     "id": 990000019,
+     "name": "zz-syn-019",
+     "api_detail_url": "https://comicvine.gamespot.com/api/volume/4050-990000019/",
+     "site_detail_url": "https://comicvine.gamespot.com/zz-syn-19/4050-990000019/"
+    },
+    {
+     "id": 990000020,
+     "name": "zz-syn-020",
+     "api_detail_url": "https://comicvine.gamespot.com/api/volume/4050-990000020/",
+     "site_detail_url": "https://comicvine.gamespot.com/zz-syn-20/4050-990000020/"
+    },
+    {
+     "id": 990000021,
+     "name": "zz-syn-021",
+     "api_detail_url": "https://comicvine.gamespot.com/api/volume/4050-990000021/",
+     "site_detail_url": "https://comicvine.gamespot.com/zz-syn-21/4050-990000021/"
+    },
+    {
+     "id": 990000022,
+     "name": "zz-syn-022",
+     "api_detail_url": "https://comicvine.gamespot.com/api/volume/4050-990000022/",
+     "site_detail_url": "https://comicvine.gamespot.com/zz-syn-22/4050-990000022/"
+    },
+    {
+     "id": 990000023,
+     "name": "zz-syn-023",
+     "api_detail_url": "https://comicvine.gamespot.com/api/volume/4050-990000023/",
+     "site_detail_url": "https://comicvine.gamespot.com/zz-syn-23/4050-990000023/"
+    },
+    {
+     "id": 990000024,
+     "name": "zz-syn-024",
+     "api_detail_url": "https://comicvine.gamespot.com/api/volume/4050-990000024/",
+     "site_detail_url": "https://comicvine.gamespot.com/zz-syn-24/4050-990000024/"
+    },
+    {
+     "id": 990000025,
+     "name": "zz-syn-025",
+     "api_detail_url": "https://comicvine.gamespot.com/api/volume/4050-990000025/",
+     "site_detail_url": "https://comicvine.gamespot.com/zz-syn-25/4050-990000025/"
+    },
+    {
+     "id": 990000026,
+     "name": "zz-syn-026",
+     "api_detail_url": "https://comicvine.gamespot.com/api/volume/4050-990000026/",
+     "site_detail_url": "https://comicvine.gamespot.com/zz-syn-26/4050-990000026/"
+    },
+    {
+     "id": 990000027,
+     "name": "zz-syn-027",
+     "api_detail_url": "https://comicvine.gamespot.com/api/volume/4050-990000027/",
+     "site_detail_url": "https://comicvine.gamespot.com/zz-syn-27/4050-990000027/"
+    },
+    {
+     "id": 990000028,
+     "name": "zz-syn-028",
+     "api_detail_url": "https://comicvine.gamespot.com/api/volume/4050-990000028/",
+     "site_detail_url": "https://comicvine.gamespot.com/zz-syn-28/4050-990000028/"
+    },
+    {
+     "id": 990000029,
+     "name": "zz-syn-029",
+     "api_detail_url": "https://comicvine.gamespot.com/api/volume/4050-990000029/",
+     "site_detail_url": "https://comicvine.gamespot.com/zz-syn-29/4050-990000029/"
+    },
+    {
+     "id": 990000030,
+     "name": "zz-syn-030",
+     "api_detail_url": "https://comicvine.gamespot.com/api/volume/4050-990000030/",
+     "site_detail_url": "https://comicvine.gamespot.com/zz-syn-30/4050-990000030/"
+    },
+    {
+     "id": 990000031,
+     "name": "zz-syn-031",
+     "api_detail_url": "https://comicvine.gamespot.com/api/volume/4050-990000031/",
+     "site_detail_url": "https://comicvine.gamespot.com/zz-syn-31/4050-990000031/"
+    },
+    {
+     "id": 990000032,
+     "name": "zz-syn-032",
+     "api_detail_url": "https://comicvine.gamespot.com/api/volume/4050-990000032/",
+     "site_detail_url": "https://comicvine.gamespot.com/zz-syn-32/4050-990000032/"
+    },
+    {
+     "id": 990000033,
+     "name": "zz-syn-033",
+     "api_detail_url": "https://comicvine.gamespot.com/api/volume/4050-990000033/",
+     "site_detail_url": "https://comicvine.gamespot.com/zz-syn-33/4050-990000033/"
+    },
+    {
+     "id": 990000034,
+     "name": "zz-syn-034",
+     "api_detail_url": "https://comicvine.gamespot.com/api/volume/4050-990000034/",
+     "site_detail_url": "https://comicvine.gamespot.com/zz-syn-34/4050-990000034/"
+    },
+    {
+     "id": 990000035,
+     "name": "zz-syn-035",
+     "api_detail_url": "https://comicvine.gamespot.com/api/volume/4050-990000035/",
+     "site_detail_url": "https://comicvine.gamespot.com/zz-syn-35/4050-990000035/"
+    },
+    {
+     "id": 990000036,
+     "name": "zz-syn-036",
+     "api_detail_url": "https://comicvine.gamespot.com/api/volume/4050-990000036/",
+     "site_detail_url": "https://comicvine.gamespot.com/zz-syn-36/4050-990000036/"
+    },
+    {
+     "id": 990000037,
+     "name": "zz-syn-037",
+     "api_detail_url": "https://comicvine.gamespot.com/api/volume/4050-990000037/",
+     "site_detail_url": "https://comicvine.gamespot.com/zz-syn-37/4050-990000037/"
+    },
+    {
+     "id": 990000038,
+     "name": "zz-syn-038",
+     "api_detail_url": "https://comicvine.gamespot.com/api/volume/4050-990000038/",
+     "site_detail_url": "https://comicvine.gamespot.com/zz-syn-38/4050-990000038/"
+    },
+    {
+     "id": 990000039,
+     "name": "zz-syn-039",
+     "api_detail_url": "https://comicvine.gamespot.com/api/volume/4050-990000039/",
+     "site_detail_url": "https://comicvine.gamespot.com/zz-syn-39/4050-990000039/"
+    },
+    {
+     "id": 990000040,
+     "name": "zz-syn-040",
+     "api_detail_url": "https://comicvine.gamespot.com/api/volume/4050-990000040/",
+     "site_detail_url": "https://comicvine.gamespot.com/zz-syn-40/4050-990000040/"
+    },
+    {
+     "id": 990000041,
+     "name": "zz-syn-041",
+     "api_detail_url": "https://comicvine.gamespot.com/api/volume/4050-990000041/",
+     "site_detail_url": "https://comicvine.gamespot.com/zz-syn-41/4050-990000041/"
+    },
+    {
+     "id": 990000042,
+     "name": "zz-syn-042",
+     "api_detail_url": "https://comicvine.gamespot.com/api/volume/4050-990000042/",
+     "site_detail_url": "https://comicvine.gamespot.com/zz-syn-42/4050-990000042/"
+    },
+    {
+     "id": 990000043,
+     "name": "zz-syn-043",
+     "api_detail_url": "https://comicvine.gamespot.com/api/volume/4050-990000043/",
+     "site_detail_url": "https://comicvine.gamespot.com/zz-syn-43/4050-990000043/"
+    },
+    {
+     "id": 990000044,
+     "name": "zz-syn-044",
+     "api_detail_url": "https://comicvine.gamespot.com/api/volume/4050-990000044/",
+     "site_detail_url": "https://comicvine.gamespot.com/zz-syn-44/4050-990000044/"
+    },
+    {
+     "id": 990000045,
+     "name": "zz-syn-045",
+     "api_detail_url": "https://comicvine.gamespot.com/api/volume/4050-990000045/",
+     "site_detail_url": "https://comicvine.gamespot.com/zz-syn-45/4050-990000045/"
+    },
+    {
+     "id": 990000046,
+     "name": "zz-syn-046",
+     "api_detail_url": "https://comicvine.gamespot.com/api/volume/4050-990000046/",
+     "site_detail_url": "https://comicvine.gamespot.com/zz-syn-46/4050-990000046/"
+    },
+    {
+     "id": 990000047,
+     "name": "zz-syn-047",
+     "api_detail_url": "https://comicvine.gamespot.com/api/volume/4050-990000047/",
+     "site_detail_url": "https://comicvine.gamespot.com/zz-syn-47/4050-990000047/"
+    },
+    {
+     "id": 990000048,
+     "name": "zz-syn-048",
+     "api_detail_url": "https://comicvine.gamespot.com/api/volume/4050-990000048/",
+     "site_detail_url": "https://comicvine.gamespot.com/zz-syn-48/4050-990000048/"
+    },
+    {
+     "id": 990000049,
+     "name": "zz-syn-049",
+     "api_detail_url": "https://comicvine.gamespot.com/api/volume/4050-990000049/",
+     "site_detail_url": "https://comicvine.gamespot.com/zz-syn-49/4050-990000049/"
+    },
+    {
+     "id": 990000050,
+     "name": "zz-syn-050",
+     "api_detail_url": "https://comicvine.gamespot.com/api/volume/4050-990000050/",
+     "site_detail_url": "https://comicvine.gamespot.com/zz-syn-50/4050-990000050/"
+    }
+   ]
+  }
+ },
+ "volumes": [
+  {
+   "status_code": 1,
+   "error": "OK",
+   "results": [
+    {
+     "id": 990000001,
+     "name": "zz-syn-001",
+     "count_of_issues": 6,
+     "start_year": 1990,
+     "date_last_updated": "2026-11-20 10:00:00",
+     "first_issue": {
+      "id": 700000001
+     },
+     "last_issue": {
+      "id": 700000901
+     },
+     "image": {
+      "medium_url": "https://comicvine.gamespot.com/a/uploads/scale_medium/zz-1.jpg"
+     },
+     "publisher": {
+      "id": 10,
+      "name": "DC Comics"
+     },
+     "deck": "Synthetic volume 1."
+    },
+    {
+     "id": 990000002,
+     "name": "zz-syn-002",
+     "count_of_issues": 7,
+     "start_year": 1991,
+     "date_last_updated": "2026-11-20 10:00:00",
+     "first_issue": {
+      "id": 700000002
+     },
+     "last_issue": {
+      "id": 700000902
+     },
+     "image": {
+      "medium_url": "https://comicvine.gamespot.com/a/uploads/scale_medium/zz-2.jpg"
+     },
+     "publisher": {
+      "id": 10,
+      "name": "DC Comics"
+     },
+     "deck": "Synthetic volume 2."
+    },
+    {
+     "id": 990000003,
+     "name": "zz-syn-003",
+     "count_of_issues": 8,
+     "start_year": 1992,
+     "date_last_updated": "2026-11-20 10:00:00",
+     "first_issue": {
+      "id": 700000003
+     },
+     "last_issue": {
+      "id": 700000903
+     },
+     "image": {
+      "medium_url": "https://comicvine.gamespot.com/a/uploads/scale_medium/zz-3.jpg"
+     },
+     "publisher": {
+      "id": 10,
+      "name": "DC Comics"
+     },
+     "deck": "Synthetic volume 3."
+    },
+    {
+     "id": 990000004,
+     "name": "zz-syn-004",
+     "count_of_issues": 9,
+     "start_year": 1993,
+     "date_last_updated": "2026-11-20 10:00:00",
+     "first_issue": {
+      "id": 700000004
+     },
+     "last_issue": {
+      "id": 700000904
+     },
+     "image": {
+      "medium_url": "https://comicvine.gamespot.com/a/uploads/scale_medium/zz-4.jpg"
+     },
+     "publisher": {
+      "id": 10,
+      "name": "DC Comics"
+     },
+     "deck": "Synthetic volume 4."
+    },
+    {
+     "id": 990000005,
+     "name": "zz-syn-005",
+     "count_of_issues": 10,
+     "start_year": 1994,
+     "date_last_updated": "2026-11-20 10:00:00",
+     "first_issue": {
+      "id": 700000005
+     },
+     "last_issue": {
+      "id": 700000905
+     },
+     "image": {
+      "medium_url": "https://comicvine.gamespot.com/a/uploads/scale_medium/zz-5.jpg"
+     },
+     "publisher": {
+      "id": 10,
+      "name": "DC Comics"
+     },
+     "deck": "Synthetic volume 5."
+    },
+    {
+     "id": 990000006,
+     "name": "zz-syn-006",
+     "count_of_issues": 11,
+     "start_year": 1995,
+     "date_last_updated": "2026-11-20 10:00:00",
+     "first_issue": {
+      "id": 700000006
+     },
+     "last_issue": {
+      "id": 700000906
+     },
+     "image": {
+      "medium_url": "https://comicvine.gamespot.com/a/uploads/scale_medium/zz-6.jpg"
+     },
+     "publisher": {
+      "id": 10,
+      "name": "DC Comics"
+     },
+     "deck": "Synthetic volume 6."
+    },
+    {
+     "id": 990000007,
+     "name": "zz-syn-007",
+     "count_of_issues": 12,
+     "start_year": 1996,
+     "date_last_updated": "2026-11-20 10:00:00",
+     "first_issue": {
+      "id": 700000007
+     },
+     "last_issue": {
+      "id": 700000907
+     },
+     "image": {
+      "medium_url": "https://comicvine.gamespot.com/a/uploads/scale_medium/zz-7.jpg"
+     },
+     "publisher": {
+      "id": 10,
+      "name": "DC Comics"
+     },
+     "deck": "Synthetic volume 7."
+    },
+    {
+     "id": 990000008,
+     "name": "zz-syn-008",
+     "count_of_issues": 13,
+     "start_year": 1997,
+     "date_last_updated": "2026-11-20 10:00:00",
+     "first_issue": {
+      "id": 700000008
+     },
+     "last_issue": {
+      "id": 700000908
+     },
+     "image": {
+      "medium_url": "https://comicvine.gamespot.com/a/uploads/scale_medium/zz-8.jpg"
+     },
+     "publisher": {
+      "id": 10,
+      "name": "DC Comics"
+     },
+     "deck": "Synthetic volume 8."
+    },
+    {
+     "id": 990000009,
+     "name": "zz-syn-009",
+     "count_of_issues": 14,
+     "start_year": 1998,
+     "date_last_updated": "2026-11-20 10:00:00",
+     "first_issue": {
+      "id": 700000009
+     },
+     "last_issue": {
+      "id": 700000909
+     },
+     "image": {
+      "medium_url": "https://comicvine.gamespot.com/a/uploads/scale_medium/zz-9.jpg"
+     },
+     "publisher": {
+      "id": 10,
+      "name": "DC Comics"
+     },
+     "deck": "Synthetic volume 9."
+    },
+    {
+     "id": 990000010,
+     "name": "zz-syn-010",
+     "count_of_issues": 15,
+     "start_year": 1999,
+     "date_last_updated": "2026-11-20 10:00:00",
+     "first_issue": {
+      "id": 700000010
+     },
+     "last_issue": {
+      "id": 700000910
+     },
+     "image": {
+      "medium_url": "https://comicvine.gamespot.com/a/uploads/scale_medium/zz-10.jpg"
+     },
+     "publisher": {
+      "id": 10,
+      "name": "DC Comics"
+     },
+     "deck": "Synthetic volume 10."
+    },
+    {
+     "id": 990000011,
+     "name": "zz-syn-011",
+     "count_of_issues": 16,
+     "start_year": 2000,
+     "date_last_updated": "2026-11-20 10:00:00",
+     "first_issue": {
+      "id": 700000011
+     },
+     "last_issue": {
+      "id": 700000911
+     },
+     "image": {
+      "medium_url": "https://comicvine.gamespot.com/a/uploads/scale_medium/zz-11.jpg"
+     },
+     "publisher": {
+      "id": 10,
+      "name": "DC Comics"
+     },
+     "deck": "Synthetic volume 11."
+    },
+    {
+     "id": 990000012,
+     "name": "zz-syn-012",
+     "count_of_issues": 17,
+     "start_year": 2001,
+     "date_last_updated": "2026-11-20 10:00:00",
+     "first_issue": {
+      "id": 700000012
+     },
+     "last_issue": {
+      "id": 700000912
+     },
+     "image": {
+      "medium_url": "https://comicvine.gamespot.com/a/uploads/scale_medium/zz-12.jpg"
+     },
+     "publisher": {
+      "id": 10,
+      "name": "DC Comics"
+     },
+     "deck": "Synthetic volume 12."
+    },
+    {
+     "id": 990000013,
+     "name": "zz-syn-013",
+     "count_of_issues": 18,
+     "start_year": 2002,
+     "date_last_updated": "2026-11-20 10:00:00",
+     "first_issue": {
+      "id": 700000013
+     },
+     "last_issue": {
+      "id": 700000913
+     },
+     "image": {
+      "medium_url": "https://comicvine.gamespot.com/a/uploads/scale_medium/zz-13.jpg"
+     },
+     "publisher": {
+      "id": 10,
+      "name": "DC Comics"
+     },
+     "deck": "Synthetic volume 13."
+    },
+    {
+     "id": 990000014,
+     "name": "zz-syn-014",
+     "count_of_issues": 19,
+     "start_year": 2003,
+     "date_last_updated": "2026-11-20 10:00:00",
+     "first_issue": {
+      "id": 700000014
+     },
+     "last_issue": {
+      "id": 700000914
+     },
+     "image": {
+      "medium_url": "https://comicvine.gamespot.com/a/uploads/scale_medium/zz-14.jpg"
+     },
+     "publisher": {
+      "id": 10,
+      "name": "DC Comics"
+     },
+     "deck": "Synthetic volume 14."
+    },
+    {
+     "id": 990000015,
+     "name": "zz-syn-015",
+     "count_of_issues": 20,
+     "start_year": 2004,
+     "date_last_updated": "2026-11-20 10:00:00",
+     "first_issue": {
+      "id": 700000015
+     },
+     "last_issue": {
+      "id": 700000915
+     },
+     "image": {
+      "medium_url": "https://comicvine.gamespot.com/a/uploads/scale_medium/zz-15.jpg"
+     },
+     "publisher": {
+      "id": 10,
+      "name": "DC Comics"
+     },
+     "deck": "Synthetic volume 15."
+    },
+    {
+     "id": 990000016,
+     "name": "zz-syn-016",
+     "count_of_issues": 21,
+     "start_year": 2005,
+     "date_last_updated": "2026-11-20 10:00:00",
+     "first_issue": {
+      "id": 700000016
+     },
+     "last_issue": {
+      "id": 700000916
+     },
+     "image": {
+      "medium_url": "https://comicvine.gamespot.com/a/uploads/scale_medium/zz-16.jpg"
+     },
+     "publisher": {
+      "id": 10,
+      "name": "DC Comics"
+     },
+     "deck": "Synthetic volume 16."
+    },
+    {
+     "id": 990000017,
+     "name": "zz-syn-017",
+     "count_of_issues": 22,
+     "start_year": 2006,
+     "date_last_updated": "2026-11-20 10:00:00",
+     "first_issue": {
+      "id": 700000017
+     },
+     "last_issue": {
+      "id": 700000917
+     },
+     "image": {
+      "medium_url": "https://comicvine.gamespot.com/a/uploads/scale_medium/zz-17.jpg"
+     },
+     "publisher": {
+      "id": 10,
+      "name": "DC Comics"
+     },
+     "deck": "Synthetic volume 17."
+    },
+    {
+     "id": 990000018,
+     "name": "zz-syn-018",
+     "count_of_issues": 23,
+     "start_year": 2007,
+     "date_last_updated": "2026-11-20 10:00:00",
+     "first_issue": {
+      "id": 700000018
+     },
+     "last_issue": {
+      "id": 700000918
+     },
+     "image": {
+      "medium_url": "https://comicvine.gamespot.com/a/uploads/scale_medium/zz-18.jpg"
+     },
+     "publisher": {
+      "id": 10,
+      "name": "DC Comics"
+     },
+     "deck": "Synthetic volume 18."
+    },
+    {
+     "id": 990000019,
+     "name": "zz-syn-019",
+     "count_of_issues": 24,
+     "start_year": 2008,
+     "date_last_updated": "2026-11-20 10:00:00",
+     "first_issue": {
+      "id": 700000019
+     },
+     "last_issue": {
+      "id": 700000919
+     },
+     "image": {
+      "medium_url": "https://comicvine.gamespot.com/a/uploads/scale_medium/zz-19.jpg"
+     },
+     "publisher": {
+      "id": 10,
+      "name": "DC Comics"
+     },
+     "deck": "Synthetic volume 19."
+    },
+    {
+     "id": 990000020,
+     "name": "zz-syn-020",
+     "count_of_issues": 25,
+     "start_year": 2009,
+     "date_last_updated": "2026-11-20 10:00:00",
+     "first_issue": {
+      "id": 700000020
+     },
+     "last_issue": {
+      "id": 700000920
+     },
+     "image": {
+      "medium_url": "https://comicvine.gamespot.com/a/uploads/scale_medium/zz-20.jpg"
+     },
+     "publisher": {
+      "id": 10,
+      "name": "DC Comics"
+     },
+     "deck": "Synthetic volume 20."
+    },
+    {
+     "id": 990000021,
+     "name": "zz-syn-021",
+     "count_of_issues": 26,
+     "start_year": 2010,
+     "date_last_updated": "2026-11-20 10:00:00",
+     "first_issue": {
+      "id": 700000021
+     },
+     "last_issue": {
+      "id": 700000921
+     },
+     "image": {
+      "medium_url": "https://comicvine.gamespot.com/a/uploads/scale_medium/zz-21.jpg"
+     },
+     "publisher": {
+      "id": 10,
+      "name": "DC Comics"
+     },
+     "deck": "Synthetic volume 21."
+    },
+    {
+     "id": 990000022,
+     "name": "zz-syn-022",
+     "count_of_issues": 27,
+     "start_year": 2011,
+     "date_last_updated": "2026-11-20 10:00:00",
+     "first_issue": {
+      "id": 700000022
+     },
+     "last_issue": {
+      "id": 700000922
+     },
+     "image": {
+      "medium_url": "https://comicvine.gamespot.com/a/uploads/scale_medium/zz-22.jpg"
+     },
+     "publisher": {
+      "id": 10,
+      "name": "DC Comics"
+     },
+     "deck": "Synthetic volume 22."
+    },
+    {
+     "id": 990000023,
+     "name": "zz-syn-023",
+     "count_of_issues": 28,
+     "start_year": 2012,
+     "date_last_updated": "2026-11-20 10:00:00",
+     "first_issue": {
+      "id": 700000023
+     },
+     "last_issue": {
+      "id": 700000923
+     },
+     "image": {
+      "medium_url": "https://comicvine.gamespot.com/a/uploads/scale_medium/zz-23.jpg"
+     },
+     "publisher": {
+      "id": 10,
+      "name": "DC Comics"
+     },
+     "deck": "Synthetic volume 23."
+    },
+    {
+     "id": 990000024,
+     "name": "zz-syn-024",
+     "count_of_issues": 29,
+     "start_year": 2013,
+     "date_last_updated": "2026-11-20 10:00:00",
+     "first_issue": {
+      "id": 700000024
+     },
+     "last_issue": {
+      "id": 700000924
+     },
+     "image": {
+      "medium_url": "https://comicvine.gamespot.com/a/uploads/scale_medium/zz-24.jpg"
+     },
+     "publisher": {
+      "id": 10,
+      "name": "DC Comics"
+     },
+     "deck": "Synthetic volume 24."
+    },
+    {
+     "id": 990000025,
+     "name": "zz-syn-025",
+     "count_of_issues": 30,
+     "start_year": 2014,
+     "date_last_updated": "2026-11-20 10:00:00",
+     "first_issue": {
+      "id": 700000025
+     },
+     "last_issue": {
+      "id": 700000925
+     },
+     "image": {
+      "medium_url": "https://comicvine.gamespot.com/a/uploads/scale_medium/zz-25.jpg"
+     },
+     "publisher": {
+      "id": 10,
+      "name": "DC Comics"
+     },
+     "deck": "Synthetic volume 25."
+    },
+    {
+     "id": 990000026,
+     "name": "zz-syn-026",
+     "count_of_issues": 31,
+     "start_year": 2015,
+     "date_last_updated": "2026-11-20 10:00:00",
+     "first_issue": {
+      "id": 700000026
+     },
+     "last_issue": {
+      "id": 700000926
+     },
+     "image": {
+      "medium_url": "https://comicvine.gamespot.com/a/uploads/scale_medium/zz-26.jpg"
+     },
+     "publisher": {
+      "id": 10,
+      "name": "DC Comics"
+     },
+     "deck": "Synthetic volume 26."
+    },
+    {
+     "id": 990000027,
+     "name": "zz-syn-027",
+     "count_of_issues": 32,
+     "start_year": 2016,
+     "date_last_updated": "2026-11-20 10:00:00",
+     "first_issue": {
+      "id": 700000027
+     },
+     "last_issue": {
+      "id": 700000927
+     },
+     "image": {
+      "medium_url": "https://comicvine.gamespot.com/a/uploads/scale_medium/zz-27.jpg"
+     },
+     "publisher": {
+      "id": 10,
+      "name": "DC Comics"
+     },
+     "deck": "Synthetic volume 27."
+    },
+    {
+     "id": 990000028,
+     "name": "zz-syn-028",
+     "count_of_issues": 33,
+     "start_year": 2017,
+     "date_last_updated": "2026-11-20 10:00:00",
+     "first_issue": {
+      "id": 700000028
+     },
+     "last_issue": {
+      "id": 700000928
+     },
+     "image": {
+      "medium_url": "https://comicvine.gamespot.com/a/uploads/scale_medium/zz-28.jpg"
+     },
+     "publisher": {
+      "id": 10,
+      "name": "DC Comics"
+     },
+     "deck": "Synthetic volume 28."
+    },
+    {
+     "id": 990000029,
+     "name": "zz-syn-029",
+     "count_of_issues": 34,
+     "start_year": 2018,
+     "date_last_updated": "2026-11-20 10:00:00",
+     "first_issue": {
+      "id": 700000029
+     },
+     "last_issue": {
+      "id": 700000929
+     },
+     "image": {
+      "medium_url": "https://comicvine.gamespot.com/a/uploads/scale_medium/zz-29.jpg"
+     },
+     "publisher": {
+      "id": 10,
+      "name": "DC Comics"
+     },
+     "deck": "Synthetic volume 29."
+    },
+    {
+     "id": 990000030,
+     "name": "zz-syn-030",
+     "count_of_issues": 35,
+     "start_year": 2019,
+     "date_last_updated": "2026-11-20 10:00:00",
+     "first_issue": {
+      "id": 700000030
+     },
+     "last_issue": {
+      "id": 700000930
+     },
+     "image": {
+      "medium_url": "https://comicvine.gamespot.com/a/uploads/scale_medium/zz-30.jpg"
+     },
+     "publisher": {
+      "id": 10,
+      "name": "DC Comics"
+     },
+     "deck": "Synthetic volume 30."
+    },
+    {
+     "id": 990000031,
+     "name": "zz-syn-031",
+     "count_of_issues": 36,
+     "start_year": 1990,
+     "date_last_updated": "2026-11-20 10:00:00",
+     "first_issue": {
+      "id": 700000031
+     },
+     "last_issue": {
+      "id": 700000931
+     },
+     "image": {
+      "medium_url": "https://comicvine.gamespot.com/a/uploads/scale_medium/zz-31.jpg"
+     },
+     "publisher": {
+      "id": 10,
+      "name": "DC Comics"
+     },
+     "deck": "Synthetic volume 31."
+    },
+    {
+     "id": 990000032,
+     "name": "zz-syn-032",
+     "count_of_issues": 37,
+     "start_year": 1991,
+     "date_last_updated": "2026-11-20 10:00:00",
+     "first_issue": {
+      "id": 700000032
+     },
+     "last_issue": {
+      "id": 700000932
+     },
+     "image": {
+      "medium_url": "https://comicvine.gamespot.com/a/uploads/scale_medium/zz-32.jpg"
+     },
+     "publisher": {
+      "id": 10,
+      "name": "DC Comics"
+     },
+     "deck": "Synthetic volume 32."
+    },
+    {
+     "id": 990000033,
+     "name": "zz-syn-033",
+     "count_of_issues": 38,
+     "start_year": 1992,
+     "date_last_updated": "2026-11-20 10:00:00",
+     "first_issue": {
+      "id": 700000033
+     },
+     "last_issue": {
+      "id": 700000933
+     },
+     "image": {
+      "medium_url": "https://comicvine.gamespot.com/a/uploads/scale_medium/zz-33.jpg"
+     },
+     "publisher": {
+      "id": 10,
+      "name": "DC Comics"
+     },
+     "deck": "Synthetic volume 33."
+    },
+    {
+     "id": 990000034,
+     "name": "zz-syn-034",
+     "count_of_issues": 39,
+     "start_year": 1993,
+     "date_last_updated": "2026-11-20 10:00:00",
+     "first_issue": {
+      "id": 700000034
+     },
+     "last_issue": {
+      "id": 700000934
+     },
+     "image": {
+      "medium_url": "https://comicvine.gamespot.com/a/uploads/scale_medium/zz-34.jpg"
+     },
+     "publisher": {
+      "id": 10,
+      "name": "DC Comics"
+     },
+     "deck": "Synthetic volume 34."
+    },
+    {
+     "id": 990000035,
+     "name": "zz-syn-035",
+     "count_of_issues": 40,
+     "start_year": 1994,
+     "date_last_updated": "2026-11-20 10:00:00",
+     "first_issue": {
+      "id": 700000035
+     },
+     "last_issue": {
+      "id": 700000935
+     },
+     "image": {
+      "medium_url": "https://comicvine.gamespot.com/a/uploads/scale_medium/zz-35.jpg"
+     },
+     "publisher": {
+      "id": 10,
+      "name": "DC Comics"
+     },
+     "deck": "Synthetic volume 35."
+    },
+    {
+     "id": 990000036,
+     "name": "zz-syn-036",
+     "count_of_issues": 41,
+     "start_year": 1995,
+     "date_last_updated": "2026-11-20 10:00:00",
+     "first_issue": {
+      "id": 700000036
+     },
+     "last_issue": {
+      "id": 700000936
+     },
+     "image": {
+      "medium_url": "https://comicvine.gamespot.com/a/uploads/scale_medium/zz-36.jpg"
+     },
+     "publisher": {
+      "id": 10,
+      "name": "DC Comics"
+     },
+     "deck": "Synthetic volume 36."
+    },
+    {
+     "id": 990000037,
+     "name": "zz-syn-037",
+     "count_of_issues": 42,
+     "start_year": 1996,
+     "date_last_updated": "2026-11-20 10:00:00",
+     "first_issue": {
+      "id": 700000037
+     },
+     "last_issue": {
+      "id": 700000937
+     },
+     "image": {
+      "medium_url": "https://comicvine.gamespot.com/a/uploads/scale_medium/zz-37.jpg"
+     },
+     "publisher": {
+      "id": 10,
+      "name": "DC Comics"
+     },
+     "deck": "Synthetic volume 37."
+    },
+    {
+     "id": 990000038,
+     "name": "zz-syn-038",
+     "count_of_issues": 43,
+     "start_year": 1997,
+     "date_last_updated": "2026-11-20 10:00:00",
+     "first_issue": {
+      "id": 700000038
+     },
+     "last_issue": {
+      "id": 700000938
+     },
+     "image": {
+      "medium_url": "https://comicvine.gamespot.com/a/uploads/scale_medium/zz-38.jpg"
+     },
+     "publisher": {
+      "id": 10,
+      "name": "DC Comics"
+     },
+     "deck": "Synthetic volume 38."
+    },
+    {
+     "id": 990000039,
+     "name": "zz-syn-039",
+     "count_of_issues": 44,
+     "start_year": 1998,
+     "date_last_updated": "2026-11-20 10:00:00",
+     "first_issue": {
+      "id": 700000039
+     },
+     "last_issue": {
+      "id": 700000939
+     },
+     "image": {
+      "medium_url": "https://comicvine.gamespot.com/a/uploads/scale_medium/zz-39.jpg"
+     },
+     "publisher": {
+      "id": 10,
+      "name": "DC Comics"
+     },
+     "deck": "Synthetic volume 39."
+    },
+    {
+     "id": 990000040,
+     "name": "zz-syn-040",
+     "count_of_issues": 45,
+     "start_year": 1999,
+     "date_last_updated": "2026-11-20 10:00:00",
+     "first_issue": {
+      "id": 700000040
+     },
+     "last_issue": {
+      "id": 700000940
+     },
+     "image": {
+      "medium_url": "https://comicvine.gamespot.com/a/uploads/scale_medium/zz-40.jpg"
+     },
+     "publisher": {
+      "id": 10,
+      "name": "DC Comics"
+     },
+     "deck": "Synthetic volume 40."
+    },
+    {
+     "id": 990000041,
+     "name": "zz-syn-041",
+     "count_of_issues": 46,
+     "start_year": 2000,
+     "date_last_updated": "2026-11-20 10:00:00",
+     "first_issue": {
+      "id": 700000041
+     },
+     "last_issue": {
+      "id": 700000941
+     },
+     "image": {
+      "medium_url": "https://comicvine.gamespot.com/a/uploads/scale_medium/zz-41.jpg"
+     },
+     "publisher": {
+      "id": 10,
+      "name": "DC Comics"
+     },
+     "deck": "Synthetic volume 41."
+    },
+    {
+     "id": 990000042,
+     "name": "zz-syn-042",
+     "count_of_issues": 47,
+     "start_year": 2001,
+     "date_last_updated": "2026-11-20 10:00:00",
+     "first_issue": {
+      "id": 700000042
+     },
+     "last_issue": {
+      "id": 700000942
+     },
+     "image": {
+      "medium_url": "https://comicvine.gamespot.com/a/uploads/scale_medium/zz-42.jpg"
+     },
+     "publisher": {
+      "id": 10,
+      "name": "DC Comics"
+     },
+     "deck": "Synthetic volume 42."
+    },
+    {
+     "id": 990000043,
+     "name": "zz-syn-043",
+     "count_of_issues": 48,
+     "start_year": 2002,
+     "date_last_updated": "2026-11-20 10:00:00",
+     "first_issue": {
+      "id": 700000043
+     },
+     "last_issue": {
+      "id": 700000943
+     },
+     "image": {
+      "medium_url": "https://comicvine.gamespot.com/a/uploads/scale_medium/zz-43.jpg"
+     },
+     "publisher": {
+      "id": 10,
+      "name": "DC Comics"
+     },
+     "deck": "Synthetic volume 43."
+    },
+    {
+     "id": 990000044,
+     "name": "zz-syn-044",
+     "count_of_issues": 49,
+     "start_year": 2003,
+     "date_last_updated": "2026-11-20 10:00:00",
+     "first_issue": {
+      "id": 700000044
+     },
+     "last_issue": {
+      "id": 700000944
+     },
+     "image": {
+      "medium_url": "https://comicvine.gamespot.com/a/uploads/scale_medium/zz-44.jpg"
+     },
+     "publisher": {
+      "id": 10,
+      "name": "DC Comics"
+     },
+     "deck": "Synthetic volume 44."
+    },
+    {
+     "id": 990000045,
+     "name": "zz-syn-045",
+     "count_of_issues": 50,
+     "start_year": 2004,
+     "date_last_updated": "2026-11-20 10:00:00",
+     "first_issue": {
+      "id": 700000045
+     },
+     "last_issue": {
+      "id": 700000945
+     },
+     "image": {
+      "medium_url": "https://comicvine.gamespot.com/a/uploads/scale_medium/zz-45.jpg"
+     },
+     "publisher": {
+      "id": 10,
+      "name": "DC Comics"
+     },
+     "deck": "Synthetic volume 45."
+    },
+    {
+     "id": 990000046,
+     "name": "zz-syn-046",
+     "count_of_issues": 51,
+     "start_year": 2005,
+     "date_last_updated": "2026-11-20 10:00:00",
+     "first_issue": {
+      "id": 700000046
+     },
+     "last_issue": {
+      "id": 700000946
+     },
+     "image": {
+      "medium_url": "https://comicvine.gamespot.com/a/uploads/scale_medium/zz-46.jpg"
+     },
+     "publisher": {
+      "id": 10,
+      "name": "DC Comics"
+     },
+     "deck": "Synthetic volume 46."
+    },
+    {
+     "id": 990000047,
+     "name": "zz-syn-047",
+     "count_of_issues": 52,
+     "start_year": 2006,
+     "date_last_updated": "2026-11-20 10:00:00",
+     "first_issue": {
+      "id": 700000047
+     },
+     "last_issue": {
+      "id": 700000947
+     },
+     "image": {
+      "medium_url": "https://comicvine.gamespot.com/a/uploads/scale_medium/zz-47.jpg"
+     },
+     "publisher": {
+      "id": 10,
+      "name": "DC Comics"
+     },
+     "deck": "Synthetic volume 47."
+    },
+    {
+     "id": 990000048,
+     "name": "zz-syn-048",
+     "count_of_issues": 53,
+     "start_year": 2007,
+     "date_last_updated": "2026-11-20 10:00:00",
+     "first_issue": {
+      "id": 700000048
+     },
+     "last_issue": {
+      "id": 700000948
+     },
+     "image": {
+      "medium_url": "https://comicvine.gamespot.com/a/uploads/scale_medium/zz-48.jpg"
+     },
+     "publisher": {
+      "id": 10,
+      "name": "DC Comics"
+     },
+     "deck": "Synthetic volume 48."
+    },
+    {
+     "id": 990000049,
+     "name": "zz-syn-049",
+     "count_of_issues": 54,
+     "start_year": 2008,
+     "date_last_updated": "2026-11-20 10:00:00",
+     "first_issue": {
+      "id": 700000049
+     },
+     "last_issue": {
+      "id": 700000949
+     },
+     "image": {
+      "medium_url": "https://comicvine.gamespot.com/a/uploads/scale_medium/zz-49.jpg"
+     },
+     "publisher": {
+      "id": 10,
+      "name": "DC Comics"
+     },
+     "deck": "Synthetic volume 49."
+    },
+    {
+     "id": 990000050,
+     "name": "zz-syn-050",
+     "count_of_issues": 55,
+     "start_year": 2009,
+     "date_last_updated": "2026-11-20 10:00:00",
+     "first_issue": {
+      "id": 700000050
+     },
+     "last_issue": {
+      "id": 700000950
+     },
+     "image": {
+      "medium_url": "https://comicvine.gamespot.com/a/uploads/scale_medium/zz-50.jpg"
+     },
+     "publisher": {
+      "id": 10,
+      "name": "DC Comics"
+     },
+     "deck": "Synthetic volume 50."
+    },
+    {
+     "id": 990000501,
+     "name": "zz-syn-orphan-1",
+     "count_of_issues": 1,
+     "start_year": 2001,
+     "date_last_updated": "2026-11-20 10:00:00",
+     "first_issue": {
+      "id": 1
+     },
+     "last_issue": {
+      "id": 1
+     },
+     "image": {},
+     "publisher": {
+      "id": 10,
+      "name": "DC Comics"
+     },
+     "deck": null
+    },
+    {
+     "id": 990000502,
+     "name": "zz-syn-orphan-2",
+     "count_of_issues": 1,
+     "start_year": 2001,
+     "date_last_updated": "2026-11-20 10:00:00",
+     "first_issue": {
+      "id": 1
+     },
+     "last_issue": {
+      "id": 1
+     },
+     "image": {},
+     "publisher": {
+      "id": 10,
+      "name": "DC Comics"
+     },
+     "deck": null
+    }
+   ],
+   "number_of_total_results": 52
+  }
+ ]
+}

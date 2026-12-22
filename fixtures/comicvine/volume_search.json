@@ -1,0 +1,33 @@
+{
+  "pages": [
+    {
+      "status_code": 1,
+      "error": "OK",
+      "number_of_total_results": 22,
+      "results": [
+        {"id": 796, "name": "Batman", "start_year": "1940", "count_of_issues": 713, "publisher": {"id": 10, "name": "DC Comics"}, "image": {"small_url": "https://example.invalid/796.jpg"}},
+        {"id": 900001, "name": "Batman Beyond Vol. 1", "start_year": "1999", "count_of_issues": 6, "publisher": {"id": 10, "name": "DC Comics"}, "image": {"small_url": "https://example.invalid/900001.jpg"}},
+        {"id": 900002, "name": "Batman Beyond Vol. 2", "start_year": "2010", "count_of_issues": 8, "publisher": {"id": 10, "name": "DC Comics"}, "image": {"small_url": "https://example.invalid/900002.jpg"}},
+        {"id": 900003, "name": "Batman Beyond Vol. 3", "start_year": "2011", "count_of_issues": 8, "publisher": {"id": 10, "name": "DC Comics"}, "image": {"small_url": "https://example.invalid/900003.jpg"}},
+        {"id": 900004, "name": "Batman Beyond Vol. 4", "start_year": "2012", "count_of_issues": 8, "publisher": {"id": 10, "name": "DC Comics"}, "image": {"small_url": "https://example.invalid/900004.jpg"}},
+        {"id": 900005, "name": "Batman Beyond Vol. 5", "start_year": "2013", "count_of_issues": 8, "publisher": {"id": 10, "name": "DC Comics"}, "image": {"small_url": "https://example.invalid/900005.jpg"}},
+        {"id": 900006, "name": "Batman Beyond Vol. 6", "start_year": "2014", "count_of_issues": 8, "publisher": {"id": 10, "name": "DC Comics"}, "image": {"small_url": "https://example.invalid/900006.jpg"}},
+        {"id": 900007, "name": "Batman Beyond Vol. 7", "start_year": "2015", "count_of_issues": 8, "publisher": {"id": 10, "name": "DC Comics"}, "image": {"small_url": "https://example.invalid/900007.jpg"}},
+        {"id": 900008, "name": "Batman Beyond Vol. 8", "start_year": "2016", "count_of_issues": 8, "publisher": {"id": 10, "name": "DC Comics"}, "image": {"small_url": "https://example.invalid/900008.jpg"}},
+        {"id": 900009, "name": "Batman Beyond Vol. 9", "start_year": "2017", "count_of_issues": 8, "publisher": {"id": 10, "name": "DC Comics"}, "image": {"small_url": "https://example.invalid/900009.jpg"}},
+        {"id": 900010, "name": "Batman Beyond Vol. 10", "start_year": "2018", "count_of_issues": 8, "publisher": {"id": 10, "name": "DC Comics"}, "image": {"small_url": "https://example.invalid/900010.jpg"}},
+        {"id": 900011, "name": "Batman Beyond Vol. 11", "start_year": "2019", "count_of_issues": 8, "publisher": {"id": 10, "name": "DC Comics"}, "image": {"small_url": "https://example.invalid/900011.jpg"}},
+        {"id": 900012, "name": "Batman Beyond Vol. 12", "start_year": "2020", "count_of_issues": 8, "publisher": {"id": 10, "name": "DC Comics"}, "image": {"small_url": "https://example.invalid/900012.jpg"}},
+        {"id": 900013, "name": "Batman Beyond Vol. 13", "start_year": "2021", "count_of_issues": 8, "publisher": {"id": 10, "name": "DC Comics"}, "image": {"small_url": "https://example.invalid/900013.jpg"}},
+        {"id": 900014, "name": "Batman Beyond Vol. 14", "start_year": "2022", "count_of_issues": 8, "publisher": {"id": 10, "name": "DC Comics"}, "image": {"small_url": "https://example.invalid/900014.jpg"}},
+        {"id": 900015, "name": "Batman Beyond Vol. 15", "start_year": "2023", "count_of_issues": 8, "publisher": {"id": 10, "name": "DC Comics"}, "image": {"small_url": "https://example.invalid/900015.jpg"}},
+        {"id": 900016, "name": "Batman Beyond Vol. 16", "start_year": "2024", "count_of_issues": 8, "publisher": {"id": 10, "name": "DC Comics"}, "image": {"small_url": "https://example.invalid/900016.jpg"}},
+        {"id": 900017, "name": "Batman Beyond Vol. 17", "start_year": "2025", "count_of_issues": 8, "publisher": {"id": 10, "name": "DC Comics"}, "image": {"small_url": "https://example.invalid/900017.jpg"}},
+        {"id": 900018, "name": "Batman Beyond Vol. 18", "start_year": "2026", "count_of_issues": 8, "publisher": {"id": 10, "name": "DC Comics"}, "image": {"small_url": "https://example.invalid/900018.jpg"}},
+        {"id": 900019, "name": "Batman Beyond Vol. 19", "start_year": "2027", "count_of_issues": 8, "publisher": {"id": 10, "name": "DC Comics"}, "image": {"small_url": "https://example.invalid/900019.jpg"}},
+        {"id": 900020, "name": "Batman Beyond Vol. 20", "start_year": "2028", "count_of_issues": 8, "publisher": {"id": 10, "name": "DC Comics"}, "image": {"small_url": "https://example.invalid/900020.jpg"}},
+        {"id": 900021, "name": "Batman Beyond Vol. 21", "start_year": "2029", "count_of_issues": 8, "publisher": {"id": 10, "name": "DC Comics"}, "image": {"small_url": "https://example.invalid/900021.jpg"}}
+      ]
+    }
+  ]
+}

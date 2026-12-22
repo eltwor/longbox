@@ -1,0 +1,85 @@
+{
+  "_comment": "Recorded ComicVine issue pages for D87's per-issue fetch. Two real shelf issues, because the route is tested against the live database: cv 89492 (Superman #0, canonical 3647) has a cv_issue_id and no cv.issue row at all — the case the button was built for, so its page carries the identity, a cover, a deck and a cast; cv 183 (Batman #74, canonical 1283) already has a row with a cover and no copy, and is the refetch case, where the stored deck, description and cast differ from this page and must be replaced. The ids, deck, description, cover URL and every credited name are synthetic, so a replay cannot be mistaken for real data. D94 adds a third page, cv 1083601 (Absolute Batman #3), so the issue the owner reported can be refetched against a recording: its cast is four real ComicVine characters the issue credits, and its deck says it is a replay rather than the live words.",
+  "pages": {
+    "issue/4000-89492": {
+      "status_code": 1,
+      "error": "OK",
+      "results": {
+        "id": 89492,
+        "issue_number": "0",
+        "name": "Fixture: The Man Who Was Never Written",
+        "cover_date": "2006-09-01",
+        "store_date": "2006-07-12",
+        "image": {
+          "super_url": "https://example.invalid/d87/superman-0.jpg"
+        },
+        "deck": "A first pass that never happened: no row, no cover, no copy.",
+        "description": "<p>Long blurb that loses to the deck.</p>",
+        "character_credits": [
+          { "id": 9930001, "name": "Fixture Cape" },
+          { "id": 9930002, "name": "Fixture Bystander" }
+        ],
+        "person_credits": [
+          { "id": 9930011, "name": "Fixture Writer", "role": "write" }
+        ],
+        "team_credits": [],
+        "story_arc_credits": [],
+        "volume": { "id": 3816, "name": "Superman" }
+      }
+    },
+    "issue/4000-183": {
+      "status_code": 1,
+      "error": "OK",
+      "results": {
+        "id": 183,
+        "issue_number": "74",
+        "name": "Fixture: The Crazy Crime Clown!",
+        "cover_date": "1942-01-01",
+        "store_date": "1941-11-01",
+        "image": {
+          "super_url": "https://example.invalid/d87/batman-74.jpg"
+        },
+        "deck": "Fresh deck: the clown is a copycat.",
+        "description": "<p>Fresh description, and it replaces the old one.</p>",
+        "character_credits": [
+          { "id": 9930003, "name": "Fixture Newcomer" }
+        ],
+        "person_credits": [
+          { "id": 9930012, "name": "Fixture Fresh Writer", "role": "write" }
+        ],
+        "team_credits": [],
+        "story_arc_credits": [],
+        "volume": { "id": 796, "name": "Batman" }
+      }
+    },
+    "issue/4000-1083601": {
+      "_d94": "D94's case: Absolute Batman #3 (cv 1083601, gcd 2687623). The identity, cover date, cover and cast are the real issue's; the deck and description are its own words, shortened. The four credited characters are real ComicVine characters the issue credits, and all four already map to a canonical row, so a replay projects them without inventing anybody.",
+      "status_code": 1,
+      "error": "OK",
+      "results": {
+        "id": 1083601,
+        "issue_number": "3",
+        "name": "The Zoo, Part Three",
+        "cover_date": "2025-02-01",
+        "store_date": "2024-12-18",
+        "image": {
+          "super_url": "https://comicvine.gamespot.com/a/uploads/scale_large/11/110017/9569010-wwww.jpg"
+        },
+        "deck": "Absolute Batman #3, replayed: the cast ComicVine credits.",
+        "description": "<p>NEW FRIENDS, NEW ENEMIES!</p>",
+        "character_credits": [
+          { "id": 1699, "name": "Batman" },
+          { "id": 1698, "name": "Catwoman" },
+          { "id": 3718, "name": "Riddler" },
+          { "id": 5555, "name": "Two-Face" }
+        ],
+        "person_credits": [
+          { "id": 40404, "name": "Scott Snyder", "role": "write" }
+        ],
+        "team_credits": [],
+        "story_arc_credits": [],
+        "volume": { "id": 160294, "name": "Absolute Batman" }
+      }
+    }
+  }
+}

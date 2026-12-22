@@ -1,0 +1,336 @@
+# D75: the owner's pen for `character_crosswalk`, beside character_overrides.yaml.
+#
+# Read by `python -m longbox.comicvine.credits --merge-only` (and by anything else that
+# calls `build_character_crosswalk`). A pin is written as method `manual`, confidence
+# 1.000, and the automatic pass may never take it back — its upsert carries
+# `where character_crosswalk.method <> 'manual'`.
+#
+# `cv`  the ComicVine character id (4005-<id> on comicvine.gamespot.com).
+# `gcd` the GCD character id (comics.org/character/<id>/), the row a reader can check.
+#       If that row has no `canonical_character` entry — the 2026-11-15 dump has no
+#       story credit for gcd 20, the 1938 Clark Kent — the pin follows the dump's own
+#       `republished as` links to the live row the chain ends at, and the stored note
+#       records both ids.
+# `note` why, in the owner's terms. The note is copied into the crosswalk row.
+
+crosswalk:
+  # ComicVine's "Superman" (4005-1807 and its duplicate 4005-45116) used to land on
+  # gcd 6557, "Superman | Jon Kent, Lois and Clark's son": the bare name matched, the
+  # row was the only English "Superman" in `canonical_character`, and 425 ComicVine
+  # appearances went to a character born in 2015. comics.org/issue/45491/ (Batman
+  # #428, 1988) answers /character/20/ for the same name — the 1938 Clark Kent /
+  # Kal-El / Kal-L row, which is what these two ComicVine rows are.
+  - cv: 1807
+    gcd: 20
+    note: "comics.org/issue/45491/ lists Superman [Clark Kent] as /character/20/, the 1938 Clark Kent / Kal-El row — not 6557 (Jon Kent)."
+  - cv: 45116
+    gcd: 20
+    note: "same person as 4005-1807, which comics.org/issue/45491/ resolves to /character/20/ (Clark Kent / Kal-El), not 6557 (Jon Kent)."
+
+  # D126, from D110's question ("Both"): ComicVine's "Wonder Woman" is Diana, and the
+  # derived pass still pairs her with gcd 6004 because that is the row M14 folded the
+  # mantle's appearances onto — Artemis of Bana-Mighdall, who held the name 1995-96.
+  # The pair is not a name question any rule can settle: both rows are filed "Wonder
+  # Woman" and the older one is the one with fewer structured credits. It is settled
+  # here. D107 split the two people by hand and D119's `stand_alone` entry keeps the
+  # split; this pin is the other half — 2048 resolves to Diana's own row, so
+  # `merge_character_credits` keeps 33055372's ComicVine id and re-projects her credits
+  # onto her, instead of handing them to Artemis (which is what the live run behind
+  # D110 hit, row by row, until `scripts/d107_artemis.py` put them back).
+  #
+  # `scripts/d107_artemis.py` is an assertion now (D126): it checks this pair, the two
+  # member rows and the counts, and writes nothing.
+  - cv: 2048
+    gcd: 531
+    note: "D107/D110: ComicVine's Wonder Woman is Diana (gcd 531, the 1941 original). gcd 6004 is Artemis of Bana-Mighdall, who held the name 1995-96 and has her own canonical row."
+
+  # D134 (owner report 2026-11-27 on #/characters/33056501). ComicVine's "Artemis"
+  # 4005-2359 is DC's: its 46 stored appearances are Red Hood & the Outlaws (24), Red
+  # Hood: Outlaw (16), Infinite Crisis (2), Superman/Batman (2), Absolute Power and JLA,
+  # every one of them a DC volume. The derived pass paired it with gcd 5465 — "Artemis |
+  # Lindsey Stirling's Artemis", 191 MARVEL story credits — because both rows are filed
+  # "Artemis" and nothing older than D134 looked at the publisher. So DC's credits
+  # projected onto the Marvel persona, and the persona D107 made from gcd 6004 had no
+  # ComicVine id at all: no portrait, no /artemis/ link.
+  #
+  # gcd 6005 is the dedicated DC row (owner-found, comics.org/character/6005/:
+  # "Artemis | Wonder Woman / Requiem", a same-person relation from 6004, and no story
+  # credits at all in the 2026-11-15 dump — which is why Red Hood & the Outlaws credited
+  # no Artemis-named row on GCD in the first place). The row itself is `manual`, so the
+  # derived pass may not take it back.
+  - cv: 2359
+    gcd: 6005
+    note: "D134: ComicVine's Artemis 4005-2359 is DC's (Red Hood & the Outlaws, Red Hood: Outlaw, JLA, Superman/Batman — 46 DC appearances). gcd 6005 is the dedicated DC row, not 5465 (Lindsey Stirling's Artemis, Marvel)."
+
+  # ... and the Marvel persona keeps a ComicVine id of its own. 72361 is the other
+  # ComicVine "Artemis" the file holds: no appearances in this library, and the pair the
+  # derived pass chose — which is why the pin is here rather than a deletion. It is
+  # recorded, not verified against ComicVine's own page (that page answers 403 without a
+  # browser and a second API call was not this milestone's to spend): the pin changes no
+  # credit, it only fixes which ComicVine row the Marvel persona opens.
+  - cv: 72361
+    gcd: 5465
+    note: "D134: 5465 is the Marvel Artemis (191 Marvel credits); 72361 is its ComicVine row once 2359 stops being pinned to it — no DC appearances in the library."
+
+  # D152: the Joker move. ComicVine's Joker (4005-1702) was paired to gcd 33298 by the
+  # derived pass ("13 rows are filed 'Joker'; nothing separates them but language and id").
+  # The owner chose the row the dump *calls* "Joker | DC" — gcd 32472 — as the survivor,
+  # so the pair moves with `merge_character_credits`, which re-projects the 114 ComicVine
+  # credit rows onto that row. The row also carries a `cv_link` entry in
+  # character_overrides.yaml, which is what keeps the id once the pair is re-derived.
+  - cv: 1702
+    gcd: 32472
+    note: "D152: 4005-1702 is DC's Joker; the surviving persona is canonical 33039935 (gcd 32472, 'Joker | DC'), not 33298."
+
+  # D164 (owner report 2026-11-28, five character bundles). Four ComicVine ids the
+  # exact-name pass paired with the wrong GCD row: the dump files several rows under one
+  # word, and the pass takes the one the name matched, not the one holding the person's
+  # credits. Each pin below names the row the person actually is, measured on the live
+  # dump (credit rows, and the owner's reads through them):
+  #
+  #   cv 1698  Catwoman       landed on gcd 30752 "Catwoman | Holly Robinson" (88 read
+  #                          issues, and Holly is a different person with her own row);
+  #                          Selina is gcd 5582, the Catwoman persona (12 member rows
+  #                          incl. 65682 "DC, Selina Kyle", 211 credits, 49 reads).
+  #   cv 5555  Two-Face       landed on gcd 29211 "Two-Face | Harvey Kent, 1942-1943 and
+  #                          Earth-Two"; Harvey Dent is gcd 1191 (97 credits).
+  #   cv 2351  Supergirl      landed on gcd 13855 "Supergirl | Cir-El (Superman's
+  #                          daughter)"; Kara Zor-El is the persona at gcd 4314, whose
+  #                          member rows include 32502 "DC Comics, Kara Zor-El". The pin
+  #                          names the persona's own row, because the id has to survive
+  #                          the rebuild that folds 32502 into it.
+  #   cv 2031  Steel          landed on gcd 5412 "Steel | Hank Heywood". The owner's
+  #                          decision (2026-11-28): Steel is John Henry Irons. His
+  #                          persona is gcd 28094 "John Henry Irons | John Henry Jr."
+  #                          (106 credits, 27 of the owner's read issues, and gcd 32615
+  #                          "DC Comics, Steel" as one of its member rows); the block
+  #                          named 32615 itself, which holds 3 credits and no reads —
+  #                          pinning the thin row would split him across two pages.
+  #
+  # The pairs move with `merge_character_credits`, which clears the id off the old row
+  # and re-projects the stored ComicVine credit rows onto the new one. Each row also has
+  # a `cv_link` entry in character_overrides.yaml, which is what keeps the id once the
+  # pair is re-derived; scripts/d164_chars.py writes all four and asserts both files.
+  - cv: 1698
+    gcd: 5582
+    note: "D164: ComicVine's Catwoman (4005-1698) is Selina Kyle — gcd 5582, the Catwoman persona (211 credits, 49 of the owner's read issues) — not gcd 30752, Holly Robinson's row."
+  - cv: 5555
+    gcd: 1191
+    note: "D164: ComicVine's Two-Face (4005-5555) is Harvey Dent — gcd 1191, 'Two-Face | Harvey Dent' (97 credits) — not gcd 29211, the Earth-Two Harvey Kent row."
+  - cv: 2351
+    gcd: 4314
+    note: "D164: ComicVine's Supergirl (4005-2351) is Kara Zor-El — the persona's own row gcd 4314 (32502 is one of its member rows) — not gcd 13855, Cir-El."
+  - cv: 2031
+    gcd: 28094
+    note: "D164 (owner: Steel is John Henry Irons): ComicVine's Steel (4005-2031) is gcd 28094, the John Henry Irons persona (106 credits, 27 read issues) — not gcd 5412, Hank Heywood's Steel row."
+
+  # D158 (owner report 2026-11-28): two pairs move, and in both cases the survivor is the
+  # row with more issues, per D152's rule. Measured live 2026-11-28 (request_log 1691):
+  #
+  #   cv 41952  Lex Luthor   landed on gcd 1486 "Lex Luthor | Superman's arch-enemy"
+  #                          (276 credits, 135 of them ComicVine's) while the row the
+  #                          owner visits, gcd 1278 "Lex Luthor" (392 credits, no
+  #                          ComicVine id), stayed a monogram with no outside link. The
+  #                          owner's decision: 33069984 (gcd 1278) is the survivor.
+  #   cv 3727   Jim Gordon   landed on gcd 59836 "James Gordon" (170 credits) while gcd
+  #                          30988 "Jim Gordon" (644 credits) is the row the shelf reads.
+  #                          Survivor: 33093099 (gcd 30988).
+  #
+  # The other two halves of D158 are not moves: cv 6270 Plastic Man already pairs with
+  # gcd 14009, and cv 9052 stays on gcd 5873 (Batwoman). Only the canonical ids were
+  # missing there, which is a `cv_link` entry, not a pair.
+  - cv: 41952
+    gcd: 1278
+    note: "D158: ComicVine's Lex Luthor (4005-41952) is gcd 1278 'Lex Luthor' (392 credits, the row the owner visits) — not gcd 1486, 'Superman's arch-enemy'."
+  - cv: 3727
+    gcd: 30988
+    note: "D158: ComicVine's Jim Gordon (4005-3727) is gcd 30988 'Jim Gordon' (644 credits) — not gcd 59836 'James Gordon' (170 credits)."
+
+  # D158, found by re-running the apply: the fuzzy pass pairs cv 53664 "Alexander Luthor
+  # Sr." with gcd 1486, the Lex Luthor row the previous pin is leaving. That pair is a
+  # different person, and after the re-pin above it is the only pair left on 1486, so
+  # `merge_character_credits` hands Alexander Luthor Sr.'s id to the Lex Luthor row — the
+  # same defect class the owner reported, on the row this milestone empties. His own row
+  # is gcd 71270 "Alexander Luthor | typically from Pre-Crisis Earth-Three", which holds
+  # 1 credit and no ComicVine id. Pinning the id there leaves 1486 with none, which is
+  # what the block's API verify asks for, and puts his two stored page credits on him.
+  - cv: 53664
+    gcd: 71270
+    note: "D158: ComicVine's Alexander Luthor Sr. (4005-53664) is gcd 71270 'typically from Pre-Crisis Earth-Three' — not gcd 1486, a Lex Luthor row (the fuzzy pass paired them; the row is Lex's)."
+
+  # D175 (owner report 2026-11-28 on /characters/33062662, and the owner's own pointer:
+  # comics.org/character/9514/). ComicVine's Riddler (4005-3718) was paired with gcd 26100
+  # "Riddler | LEGO" — an exact-name match at 0.950, and the only "Riddler" name the
+  # derived pass could see, since gcd 9514 has no canonical row to match against. So the
+  # page a reader reached by searching "Riddler" printed 53 Batman-and-friends issues
+  # under the LEGO label, while the 1948 Edward Nigma row that the owner names held none
+  # of them. The pairing is not a name question: both rows print "Riddler", and the row
+  # that answers it is the one comics.org files Edward Nigma under.
+  - cv: 3718
+    gcd: 9514
+    note: "D175: ComicVine's Riddler (4005-3718) is gcd 9514 'Edward Nigma | Riddler' (1948), the row the owner linked at comics.org/character/9514/ — not gcd 26100 'Riddler | LEGO', which the exact-name pass paired because 9514 had no canonical row."
+
+  # D183 (owner instruction 2026-11-28: "Black canary on comic vine should be this character
+  # 1689"). ComicVine's Black Canary (4005-1689, 101 stored appearances) was paired with gcd
+  # 6185 by the exact-name pass at 0.950 — the row does carry "Black Canary" — and gcd 6185's
+  # canonical row 33048784 is a *person* member of the D176 page 33061628, so the id and the
+  # 97 ComicVine credit rows behind it were printed on a row that resolves away from where they
+  # belong. The person the owner names is Dinah Laurel Lance, whose page is 33061628 (gcd
+  # 32683). A pin is written as method `manual`, so no later derived pass may take it back.
+  - cv: 1689
+    gcd: 32683
+    note: "D183: ComicVine's Black Canary (4005-1689) is gcd 32683 'Dinah Laurel Lance | DC, Black Canary' (canonical 33061628, the D176 page) — not gcd 6185, whose row 33048784 is a person member of that page."
+
+  # D226 (owner report 2026-12-10 on `#/issues/3898610`, JLA 2007 #4: "this 'Hawkgirl'
+  # credit lists to Hawkiglr by name of Shiera Sanders Hall, but it shouldve been Kendra
+  # Saunders"). ComicVine's Hawkgirl has 81 stored appearances and **every one of them is
+  # on a GCD issue with key_date 2000 or later**; Kendra Saunders debuted in 1999 and
+  # Shiera Sanders Hall is the 1940s-70s Hawkgirl. The derived pass paired 6903 with gcd
+  # 5418 — "Hawkgirl | Shiera Sanders Hall", the row with the most canonical-bearing
+  # siblings in the "Hawkgirl" bucket — so her page carried Kendra's 81 issues and the
+  # pill printed Shiera's disambiguation on a 2010s comic.
+  #
+  # GCD files Kendra five times and gives none of the five a structured credit: 12311
+  # "Hawkgirl | Kendra Saunders" (1999, the page shape the Shiera row has), 14159 "Kendra
+  # Saunders | Hawkgirl" (the inverse filing), 33951/33954 (the `DC, …` duplicates) and
+  # 47401 (language 22). 12311 is the survivor, and it is the row this pin names. It has
+  # no `canonical_character` row today, which is why character_overrides.yaml names it
+  # `stand_alone` — D142's materialise step creates a row only for a row a file names.
+  #
+  # Measured live 2026-12-10 before the change: cv 6903 sits on canonical 33036368 (gcd
+  # 5418, 108 issues). After it sits on Kendra's page, which is the row the word
+  # "Hawkgirl" is pinned to for story text as well (`text:` in character_overrides.yaml).
+  - cv: 6903
+    gcd: 12311
+    note: "D226: ComicVine's Hawkgirl (4005-6903, 81 appearances, every one on a 2000-or-later GCD issue) is Kendra Saunders — gcd 12311 'Hawkgirl | Kendra Saunders' (1999) — not gcd 5418, the Shiera Sanders Hall row the derived pass filed her on."
+
+  # D226b (owner ruling 2026-12-10 on D226's second flag: "pin the twins"). A twin is a
+  # ComicVine-only `canonical_character` row standing beside a GCD-backed one for the same
+  # person. Measured on live Neon 2026-12-10: 1,171 ComicVine-only rows, 394 of them filed
+  # under a name the GCD dump also files — and **not one** of those 394 GCD rows carries a
+  # `canonical_character` row or a `character_member` row. That is why the derived pass
+  # could not pair them, and why most of them cannot be pinned: `resolve_pin` returns the
+  # pin's gcd only if it is live, and `build_character_crosswalk` skips a pin whose target
+  # is not. The failure is already visible in this file — D158's `cv 53664 -> gcd 71270` is
+  # orphaned today, gcd 71270 having lost its row, and Alexander Luthor Sr. has a
+  # ComicVine-only row again.
+  #
+  # This pair is the one that is demonstrably one person with a live target: GCD files the
+  # villain as gcd 64204 "Dr. Impossible | Justice League villain" (canonical 33059797, 10
+  # structured credits), ComicVine files him as 4005-47542 "Doctor Impossible" (4 stored
+  # appearances). No GCD row is filed under ComicVine's exact spelling, so the name pass
+  # never paired them and the derived pass left 47542 a row of its own — on
+  # `#/issues/3898610` that printed the same villain twice, "Dr. Impossible" (33059797)
+  # beside "Doctor Impossible" (39250208). The rest of the twin class is refused in
+  # `questions/D226b.md`, not guessed at here.
+  - cv: 47542
+    gcd: 64204
+    note: "D226b: ComicVine's Doctor Impossible (4005-47542, 4 appearances) is gcd 64204 'Dr. Impossible | Justice League villain' (canonical 33059797, 10 credits) — the dump files no row under ComicVine's spelling, so the name pass left him a second row."
+
+  # D226c (owner ruling 2026-12-10 on D226b's second flag: "fix the pruned Red Tornado
+  # and Kathy Sutton"). Both pins are the D226 shape — ComicVine's bucket sits on a GCD
+  # row that is not its person — and both targets are rows D226c's `stand_alone` entries
+  # create, so `resolve_pin` finds them live.
+  #
+  # 4005-1688 "Red Tornado" has 97 stored appearances and every one of them is a
+  # modern book: Justice League Unlimited 16 (2025-26), JLA 14 (2000-06), 52 11,
+  # Batman/Superman: World's Finest 7, Infinite Crisis 5, Green Lantern 5, plus the
+  # Green Lantern Corps / Trinity / Superman runs. The derived pass paired it with gcd
+  # 10677 "The Red Tornado | Ma Hunkel" — the 1940 woman, whose own appearance is one
+  # year of All-American Comics — because that was the live "Red Tornado" row. Those
+  # 76 projected issues were most of the 110 Ma Hunkel's page printed.
+  - cv: 1688
+    gcd: 36274
+    note: "D226c: ComicVine's Red Tornado (4005-1688, 97 appearances — JLU 2025, JLA, 52, Infinite Crisis, World's Finest) is the android, gcd 36274 'Red Tornado | androïde' — not gcd 10677 'The Red Tornado | Ma Hunkel', the 1940 row the derived pass filed him on."
+
+  # 4005-33254 "Kathy Sutton" had no live GCD row to pair with — her filings 33140
+  # ("Red Tornado's wife", 1973) and 70065 (the French duplicate) both lacked a
+  # `canonical_character` row — so `merge_character_credits` gave it one of its own
+  # (39250209) and `#/issues/3898610` printed her twice: once from the story text (on
+  # the wrong page, 33075898 "Kathy Carter") and once from ComicVine. D226c names 33140
+  # `stand_alone`, and this pin turns the twin into a pair.
+  - cv: 33254
+    gcd: 33140
+    note: "D226c: ComicVine's Kathy Sutton (4005-33254, 10 JLA appearances) is gcd 33140 'Kathy Sutton | Red Tornado's wife' (1973) — the row D226c creates; the twin row 39250209 is what printed her twice on #/issues/3898610."
+
+  # Cast repair for issue 374039 (volume 19134): after fetching ComicVine's issue
+  # page, its cast replaced the empty GCD story text, exposing old name-only crosswalk
+  # picks that put DC characters on unrelated same-named GCD rows (and ten ComicVine
+  # characters with no live pair at all). These pins point each ComicVine character at
+  # the row it actually is. The target rows without a canonical_character entry are
+  # named in cv_link in character_overrides.yaml so a rebuild materialises them too.
+  - cv: 3586
+    gcd: 6865
+    note: "Cast repair for issue 374039: Beast Boy (Garfield Logan) is gcd 6865 'Garfield Logan | Beast Boy / Changeling' (the active page), not gcd 25229 'Beast Boy | Ilshu Nor of Lallor'."
+  - cv: 3588
+    gcd: 28888
+    note: "Cast repair for issue 374039: Deathstroke (Slade Wilson) is gcd 28888 'Slade Wilson | Deathstroke the Terminator', not gcd 5202 'Deathstroke | Tani Uiruson'."
+  - cv: 3715
+    gcd: 30858
+    note: "Cast repair for issue 374039: Mr. Freeze is Victor Fries — gcd 30858 'Victor Fries | Mr. Zero / Mr. Freeze', not gcd 5880 'Mr. Freeze | Blackhawk'."
+  - cv: 4690
+    gcd: 30773
+    note: "Cast repair for issue 374039: Parasite is Rudy Jones — gcd 30773 'Rudy Jones | Parasite', not gcd 28652 'Parasite | Joshua Michael Allen' (1987 rather than 2013)."
+  - cv: 5312
+    gcd: 9435
+    note: "Cast repair for issue 374039: Jinx is gcd 9435 'Jinx | from Teen Titans', not gcd 7895 'Jinx | Kim Arashikage, G.I. Joe, A Real American Hero'."
+  - cv: 5313
+    gcd: 28638
+    note: "Cast repair for issue 374039: Mammoth is Baran Flinders — gcd 28638 'Baran Flinders | DC, Mammoth', not gcd 5359 'Mammoth | Shi'ar Imperial Guard'."
+  - cv: 2382
+    gcd: 7449
+    note: "Cast repair for issue 374039: Tempest is Garth — gcd 7449 'Garth | Aqualad / Tempest', not gcd 5407 'Tempest | Shi'ar Imperial Guard'."
+  - cv: 3407
+    gcd: 71959
+    note: "Cast repair for issue 374039: Thunder is Anissa Pierce — gcd 71959 'Thunder | Anissa Pierce, DC', not gcd 8074 'Thunder | G.I. Joe, Matthew H. Breckinridge'."
+  - cv: 2546
+    gcd: 29061
+    note: "Cast repair for issue 374039: Shrapnel is Mark Scheffer — gcd 29061 'Mark Scheffer | Shrapnel', not gcd 8191 'Shrapnel | Transformers, archetype'."
+  - cv: 5298
+    gcd: 29058
+    note: "Cast repair for issue 374039: Rock is Micah Flint — gcd 29058 'Rock | Micah Flint, from DC', not gcd 11333 'Rock | VH-1, Eggbreakers'."
+  - cv: 57377
+    gcd: 28621
+    note: "Cast repair for issue 374039: Iron Cross is DC's Aryan Brigade member — gcd 28621 'Iron Cross | DC, Aryan Brigade', not gcd 24548 'Iron Cross | Clare Gruler; Marvel'."
+  - cv: 6946
+    gcd: 29190
+    note: "Cast repair for issue 374039: ComicVine's first Sonar is DC's original Bito Wladon — gcd 29190 'Sonar | DC, Bito Wladon', not gcd 10056 'Sonar | Transformers, archetype'."
+  - cv: 69818
+    gcd: 29187
+    note: "Cast repair for issue 374039: ComicVine's second Sonar is Bito Wladon Jr. — gcd 29187 'Sonar | DC, Bito Wladon Jr.'."
+  - cv: 7645
+    gcd: 7770
+    note: "Cast repair for issue 374039: Wildcat is Ted Grant — gcd 7770 'Ted Grant | Wildcat', not gcd 12315 'Wildcat | Tom Bronson'."
+  - cv: 10882
+    gcd: 5944
+    note: "Cast repair for issue 374039: Giganta is Doris Zeul — gcd 5944 'Giganta | Doris Zeul, Wonder Woman villain, 1998-present', not the 1951 Amazon row gcd 33747."
+  - cv: 11275
+    gcd: 24080
+    note: "Cast repair for issue 374039: Queen Bee is the first Bialyan Queen Bee — gcd 24080 'Queen Bee | DC, first Bialyan Queen Bee', not gcd 54628 'Queen Bee | DC, Beatriz, second Bialyan Queen Bee'."
+  - cv: 11203
+    gcd: 28042
+    note: "Cast repair for issue 374039: Effigy is DC's 1999 character — gcd 28042 'Effigy | DC', not orphaned gcd 28480 'Effigy | Velmax, Front Line, Marvel'."
+  - cv: 4608
+    gcd: 43314
+    note: "Cast repair for issue 374039: Ferrin Colos is DC's Darkstar — gcd 43314 'Ferrin Colos | DC, a Darkstar'."
+  - cv: 24048
+    gcd: 28100
+    note: "Cast repair for issue 374039: Hammer is Boris Ulyanov — gcd 28100 'Hammer | Boris Ulyanov, DC, People's Heroes'."
+  - cv: 51355
+    gcd: 12458
+    note: "Cast repair for issue 374039: Mister Terrible is DC's 2005 villain — gcd 12458 'Mister Terrible | DC villain'."
+  - cv: 51731
+    gcd: 29185
+    note: "Cast repair for issue 374039: Silver Monkey is DC's 1995 character — gcd 29185 'Silver Monkey | DC'."
+  - cv: 23549
+    gcd: 29065
+    note: "Cast repair for issue 374039: Skorpio is Dr. Sam Ellis — gcd 29065 'Dr. Sam Ellis | DC, Skorpio'."
+  - cv: 11260
+    gcd: 6419
+    note: "Cast repair for issue 374039: Space Ranger is Rick Starr — gcd 6419 'Space Ranger | Rick Starr'."
+  - cv: 58802
+    gcd: 10631
+    note: "Cast repair for issue 374039: Tremor is Superior Five's tremor — gcd 10631 'Tremor | Superior Five'."
+  - cv: 38790
+    gcd: 29303
+    note: "Cast repair for issue 374039: Volcano Man is the Challengers of the Unknown villain — gcd 29303 'Volcano Man | Challengers of the Unknown villain'."
